@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>German Sri Lanka Friendship Hospital for Women Unit A Data Collection</title>
+<meta name="claude:search" content="Data collection app for a ward clinical audit of preoperative fasting (ERAS) in elective gynaecological surgery and caesarean section. Enter one record per patient, see fasting times and compliance with standards, and export CSV. Similar to an audit proforma or REDCap-style form. A separate private tab keeps a surgical logbook of operations: date, BHT, age, LSCS emergency or elective, gynaecology major or minor, indication, anaesthesia, role, monthly totals and a calendar view with Sri Lankan public holidays, Poya days and a four-weekly casualty duty rota.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f7f5;--card:#fff;--tx:#1f2933;--mu:#64707d;--bd:#d9dde2;--ac:#0f766e;--act:#fff;--ok:#15803d;--bad:#b91c1c}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181b;--card:#1f2428;--tx:#e8ebee;--mu:#98a3ad;--bd:#343b42;--ac:#2dd4bf;--act:#06201d;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#15181b;--card:#1f2428;--tx:#e8ebee;--mu:#98a3ad;--bd:#343b42;--ac:#2dd4bf;--act:#06201d;--ok:#4ade80;--bad:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;margin:0 0 2px}h2{font-size:1rem;margin:0 0 10px;color:var(--ac)}
+p.s{color:var(--mu);margin:0 0 14px;font-size:.88rem}
+.tabs{display:flex;gap:6px;margin:12px 0}
+.tabs button,.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}
+.tabs button.on,.btn.p{background:var(--ac);color:var(--act);border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{display:block;font-size:.82rem;color:var(--mu);margin-bottom:2px}
+input,select,textarea{width:100%;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.calc{font-weight:600}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left;white-space:nowrap}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--ac)}
+.note{font-size:.8rem;color:var(--mu)}
+:root{--hd1:#0ea5e9;--hd2:#8b5cf6;--hd3:#ec4899;--pg:linear-gradient(160deg,#e0f2fe,#fae8ff 55%,#fef3c7)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:linear-gradient(160deg,#0c1a2b,#1e1033 55%,#2a1a05)}}
+:root[data-theme="dark"]{--pg:linear-gradient(160deg,#0c1a2b,#1e1033 55%,#2a1a05)}
+body{background:var(--pg) fixed;min-height:100vh}
+h1{background:linear-gradient(90deg,var(--hd1),var(--hd2),var(--hd3));color:#fff;padding:14px 16px;border-radius:12px;font-size:1.15rem;box-shadow:0 4px 14px rgba(139,92,246,.35)}
+p.s{color:var(--tx);opacity:.8}
+.card{border-left:5px solid var(--hd1)}
+#f .card:nth-of-type(1){border-left-color:#0ea5e9}#f .card:nth-of-type(1) h2{color:#0ea5e9}
+#f .card:nth-of-type(2){border-left-color:#8b5cf6}#f .card:nth-of-type(2) h2{color:#8b5cf6}
+#f .card:nth-of-type(3){border-left-color:#f59e0b}#f .card:nth-of-type(3) h2{color:#f59e0b}
+#f .card:nth-of-type(4){border-left-color:#ec4899}#f .card:nth-of-type(4) h2{color:#ec4899}
+#v2 .card{border-left-color:#10b981}#v2 h2{color:#10b981}
+#v3 .card:nth-of-type(1){border-left-color:#14b8a6}#v3 .card:nth-of-type(1) h2{color:#14b8a6}
+#v3 .card:nth-of-type(2){border-left-color:#f97316}#v3 .card:nth-of-type(2) h2{color:#f97316}
+.tabs button{font-weight:600}
+.tabs button.on,.btn.p{background:linear-gradient(90deg,var(--hd1),var(--hd2));color:#fff;border-color:transparent}
+th{background:rgba(14,165,233,.16)}
+.bar i{background:linear-gradient(90deg,#10b981,#0ea5e9)}
+.calc{color:var(--hd2)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--hd2)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}.cal b{text-align:center;font-size:.75rem;color:var(--mu)}
+.cal button{min-height:58px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;padding:4px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:2px;overflow:hidden}
+.cal button.t{border-color:var(--hd2);box-shadow:inset 0 0 0 1px var(--hd2)}.cal button.s{background:rgba(139,92,246,.22)}
+.cal i{font-style:normal;font-size:.68rem;padding:0 6px;border-radius:8px;color:#fff;line-height:1.35}
+.c0{background:#ef4444}.c1{background:#3b82f6}.c2{background:#8b5cf6}.c3{background:#10b981}
+#v4 .card:nth-of-type(1){border-left-color:#f43f5e}#v4 .card:nth-of-type(2){border-left-color:#f59e0b}#v4 .card:nth-of-type(2) h2{color:#f59e0b}
+.dn{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:50%;border:2px solid transparent;font-weight:600}
+.dn.d{border-color:#ef4444}.dn.y{background:#fde047;color:#7c2d12}.dn.h{color:#dc2626}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>German Sri Lanka Friendship Hospital for Women Unit A Data Collection</h1>
+<p class="s">Elective gynaecological surgery and caesarean section · ERAS-based standards. In the fasting audit do not enter patient names; use the BHT only.</p>
+<div class="tabs"><button id="t1" class="on">Fasting audit</button><button id="t3">Surgery log</button><button id="t4">Calendar</button></div>
+<p class="note" id="st"></p>
+
+<section id="v1">
+<form id="f" onsubmit="return false">
+<div class="card"><h2>A. Patient and procedure</h2><div class="g">
+<div><label>BHT</label><input name="id" required></div>
+<div><label>Age</label><input name="age" type="number" min="12" max="60"></div>
+<div><label>Parity</label><input name="parity" type="number" min="0"></div>
+<div><label>Procedure group</label><select name="grp"><option>Gynaecological surgery</option><option>Caesarean section</option></select></div>
+<div id="gcw"><label>Gynaecology class</label><select name="gcl"><option>Major</option><option>Minor</option></select></div>
+<div><label>Procedure</label><input name="proc"></div>
+<div><label>Anaesthesia</label><select name="an"><option>General</option><option>Spinal/epidural</option><option>Other</option></select></div>
+<div><label>Diabetes</label><select name="dm"><option>No</option><option>Yes</option></select></div>
+<div><label>Reflux / delayed gastric emptying</label><select name="risk"><option>No</option><option>Yes</option></select></div>
+</div></div>
+
+<div class="card"><h2>B. Fasting details</h2><div class="g">
+<div><label>Last solid intake</label><input name="solid" type="datetime-local" required></div>
+<div><label>Type of last meal</label><select name="meal"><option value="light">Light</option><option value="fatty">Fatty / heavy</option></select></div>
+<div><label>Last clear fluid intake</label><input name="clear" type="datetime-local" required></div>
+<div><label>Scheduled time of surgery</label><input name="sched" type="datetime-local"></div>
+<div><label>Actual anaesthesia start</label><input name="start" type="datetime-local" required></div>
+<div><label>Carbohydrate drink given</label><select name="carb"><option>No</option><option>Yes</option><option>Not applicable</option></select></div>
+</div>
+<p class="calc" id="calc">Solid fast: – h · Clear-fluid fast: – h</p></div>
+
+<div class="card"><h2>C. Instructions and documentation</h2><div class="g">
+<div><label>Written fasting instructions given</label><select name="wr"><option>Yes</option><option>No</option></select></div>
+<div><label>Given by</label><select name="by"><option>Doctor</option><option>Nurse</option><option>Anaesthetist</option><option>Other</option></select></div>
+<div><label>Separate for solids and clear fluids</label><select name="sep"><option>Yes</option><option>No</option></select></div>
+<div><label>Clear fluids permitted up to 2 h pre-op</label><select name="cf"><option>Yes</option><option>No</option></select></div>
+<div><label>"Nil by mouth from midnight" order</label><select name="nbm"><option>No</option><option>Yes</option></select></div>
+<div><label>Fasting times documented</label><select name="doc"><option>Yes</option><option>No</option></select></div>
+</div></div>
+
+<div class="card"><h2>D. Outcome and reasons</h2><div class="g">
+<div><label>Surgery delayed (hours, 0 if none)</label><input name="delay" type="number" min="0" step="0.5" value="0"></div>
+<div><label>Reason for prolonged fasting</label><select name="why"><option value="">None</option><option>List delay</option><option>Unclear instructions</option><option>Order set from midnight</option><option>Patient misunderstanding</option><option>Other</option></select></div>
+<div><label>Thirst/hunger 0–10 (optional)</label><input name="th" type="number" min="0" max="10"></div>
+<div><label>Nausea/vomiting or aspiration</label><select name="adv"><option>No</option><option>Yes</option></select></div>
+<div><label>End of surgery</label><input name="end" type="datetime-local"></div>
+<div><label>First mobilisation</label><input name="mob" type="datetime-local"></div>
+</div>
+<p class="calc" id="calc2">Time to mobilise: – h</p>
+<div style="margin-top:10px"><label>Notes</label><textarea name="notes" rows="2"></textarea></div></div>
+<div class="row"><button class="btn p" id="save">Save record</button><button class="btn" id="clr" type="button">Clear form</button></div>
+</form>
+
+<section id="v2">
+<div class="card"><h2>E. Records and summary (<span id="n">0</span> records)</h2>
+<div class="wrap"><table id="cmp"></table></div>
+<p class="note" id="med"></p>
+<p class="note">Standard 1 counts a solid fast from the minimum (6 h light, 8 h fatty) up to the minimum + <span id="tol"></span> h as compliant. Standard 2 uses the "clear fluids permitted up to 2 h" answer. Standard 3 counts a clear-fluid fast of 4 h or less. Targets are set in the audit protocol.</p></div>
+<div class="row" style="margin-bottom:10px"><button class="btn p" id="csv">Download CSV</button></div>
+<div class="card"><div class="wrap"><table id="lst"></table></div></div>
+</section>
+</section>
+
+<section id="v3" hidden>
+<div class="card"><h2>Surgery log book (private)</h2>
+<p class="note" id="lgst"></p>
+<form id="lf" onsubmit="return false"><div class="g">
+<div><label>Date of surgery</label><input name="date" type="date" required></div>
+<div><label>Patient name</label><input name="name" required></div>
+<div><label>BHT</label><input name="bht" required></div>
+<div><label>Age</label><input name="age" type="number" min="0" max="120"></div>
+<div><label>Category</label><select name="cat"><option value="LSCS">LSCS</option><option value="Gynaecology">Gynaecology</option></select></div>
+<div id="lsw"><label>LSCS type</label><select name="lt"><option>Emergency</option><option>Elective</option></select></div>
+<div id="gmw" hidden><label>Gynaecology class</label><select name="gm"><option>Major</option><option>Minor</option></select></div>
+<div id="tw"><label>Type of surgery</label><input name="type" list="tl" required></div>
+<datalist id="tl"><option value="Total abdominal hysterectomy"><option value="Vaginal hysterectomy"><option value="Myomectomy"><option value="Ovarian cystectomy"><option value="Salpingo-oophorectomy"><option value="Laparotomy for ectopic pregnancy"><option value="Diagnostic laparoscopy"><option value="Hysteroscopy"><option value="Dilatation and curettage"><option value="Evacuation of retained products"><option value="Cervical cerclage"><option value="Pelvic floor repair"></datalist>
+<div><label>Indication</label><input name="ind" required></div>
+<div><label>Mode of anaesthesia</label><select name="ma"><option>General</option><option>Spinal</option><option>Epidural</option><option>Combined spinal-epidural</option><option>Local</option><option>Other</option></select></div>
+<div><label>Your role</label><select name="role"><option>Performed</option><option>Assisted</option><option>Supervised</option></select></div>
+</div>
+<div class="row" style="margin-top:10px"><button class="btn p" id="lsave">Save to log</button><button class="btn" id="lclr" type="button">Clear form</button></div>
+</form></div>
+<div class="card"><h2>Log</h2>
+<p class="calc" id="lsum"></p>
+<div class="wrap"><table id="lmo"></table></div>
+<div class="row" style="margin:8px 0"><input id="q" placeholder="Search name, BHT, surgery or indication" style="max-width:340px"><button class="btn p" id="lcsv">Download CSV</button></div>
+<div class="wrap"><table id="ltb"></table></div></div>
+</section>
+
+<section id="v4" hidden>
+<div class="card"><div class="row" style="justify-content:space-between"><button class="btn" id="cpv" type="button">‹</button><h2 id="cmo" style="margin:0"></h2><button class="btn" id="cnx" type="button">›</button><button class="btn p" id="ctd" type="button">Today</button></div>
+<div class="cal" id="cg"></div>
+<p class="note"><span class="dn d">1</span> Casualty duty (every 4 weeks) · <span class="dn y">1</span> Poya day · <span class="dn h">1</span> Public holiday (Sri Lankan government calendar)</p>
+<p class="calc" id="cdu"></p>
+<p class="note"><i class="c0" style="padding:0 6px;border-radius:8px;color:#fff;font-style:normal">n</i> LSCS emergency · <i class="c1" style="padding:0 6px;border-radius:8px;color:#fff;font-style:normal">n</i> LSCS elective · <i class="c2" style="padding:0 6px;border-radius:8px;color:#fff;font-style:normal">n</i> Gynae major · <i class="c3" style="padding:0 6px;border-radius:8px;color:#fff;font-style:normal">n</i> Gynae minor. Tap a day to see its cases. Shows your private surgery log.</p></div>
+<div class="card"><h2 id="cdt">Tap a day to see cases</h2><p class="calc" id="cin"></p><div class="wrap"><table id="cls"></table></div></div>
+</section>
+</main>
+<script>
+const TOL=4; // hours above the minimum still counted as compliant for standard 1
+document.getElementById('tol').textContent=TOL;
+const $=s=>document.querySelector(s), F=$('#f');
+let recs=[], col=null, dl=null, canDb=false;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hrs(a,b){if(!a||!b)return null;const d=(new Date(b)-new Date(a))/36e5;return isNaN(d)?null:Math.round(d*10)/10}
+function gvis(){$('#gcw').hidden=F.elements.grp.value!=='Gynaecological surgery'}
+function calc(){gvis();const d=Object.fromEntries(new FormData(F));const s=hrs(d.solid,d.start),c=hrs(d.clear,d.start);
+$('#calc').textContent='Solid fast: '+(s??'–')+' h · Clear-fluid fast: '+(c??'–')+' h';
+const m=hrs(d.end,d.mob);$('#calc2').textContent='Time to mobilise: '+(m==null?'–':m<0?m+' h (check times)':m+' h')}
+F.addEventListener('input',calc);
+function tab(n){[1,3,4].forEach(i=>{$('#v'+i).hidden=n!=i;$('#t'+i).classList.toggle('on',n==i)});if(n==1)render();if(n==3)lrender();if(n==4)crender()}
+$('#t1').onclick=()=>tab(1);$('#t3').onclick=()=>tab(3);$('#t4').onclick=()=>tab(4);
+$('#clr').onclick=()=>{F.reset();calc()};
+function metrics(r){const s=hrs(r.solid,r.start),c=hrs(r.clear,r.start),min=r.meal==='fatty'?8:6;
+return{s,c,s1:s==null?null:(s>=min&&s<=min+TOL),s2:r.cf==='Yes',s3:c==null?null:c<=4,
+s4:r.wr==='Yes',s5:r.carb==='Not applicable'?null:r.carb==='Yes',s6:(r.dm==='Yes'||r.risk==='Yes')?null:null,s7:r.doc==='Yes',s8:r.nbm==='No',mob:hrs(r.end,r.mob)}}
+$('#save').onclick=async()=>{
+if(!F.reportValidity())return;
+const r=Object.fromEntries(new FormData(F));r.created=Date.now();if(r.grp!=='Gynaecological surgery')r.gcl='';
+const id=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
+try{if(canDb)await col.doc(id).set(r);else recs.unshift({...r,_id:id});}catch(e){$('#st').textContent='Could not save: '+(e.message||e.code||'error');return}
+F.reset();calc();$('#st').textContent='Record saved.';setTimeout(()=>$('#st').textContent=status(),2500);if(!canDb)render()};
+function status(){return canDb?'Records are saved to the shared audit database.':'Shared database not available: records are kept in this session only. Download the CSV before closing.'}
+const STD=[['1 Solid fast within window','s1'],['2 Clear fluids permitted to 2 h','s2'],['3 Clear-fluid fast ≤ 4 h','s3'],['4 Written instructions','s4'],['5 Carbohydrate drink','s5'],['7 Times documented','s7'],['8 No blanket NBM order','s8']];
+function median(a){a=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!a.length)return '–';const m=a.length>>1;return a.length%2?a[m]:Math.round((a[m-1]+a[m])*5)/10}
+function render(){
+const M=recs.map(metrics);$('#n').textContent=recs.length;
+let h='<tr><th>Standard</th><th>Compliant</th><th>Total</th><th>%</th><th></th></tr>';
+for(const[l,k]of STD){const t=M.filter(m=>m[k]!=null),c=t.filter(m=>m[k]).length,p=t.length?Math.round(100*c/t.length):0;
+h+='<tr><td>'+esc(l)+'</td><td>'+c+'</td><td>'+t.length+'</td><td>'+(t.length?p+'%':'–')+'</td><td><div class="bar"><i style="width:'+p+'%"></i></div></td></tr>'}
+$('#cmp').innerHTML=h;
+$('#med').textContent='Median solid fast: '+median(M.map(m=>m.s))+' h · Median clear-fluid fast: '+median(M.map(m=>m.c))+' h · Median time to mobilise: '+median(M.map(m=>m.mob))+' h';
+let l='<tr><th>BHT</th><th>Group</th><th>Class</th><th>Solid h</th><th>Clear h</th><th>Std 1</th><th>Std 3</th><th>NBM</th><th>Mobilise h</th><th></th></tr>';
+recs.forEach((r,i)=>{const m=M[i],f=v=>v==null?'–':v?'<span class="ok">✓</span>':'<span class="bad">✗</span>';
+l+='<tr><td>'+esc(r.id)+'</td><td>'+esc(r.grp)+'</td><td>'+esc(r.gcl)+'</td><td>'+(m.s??'–')+'</td><td>'+(m.c??'–')+'</td><td>'+f(m.s1)+'</td><td>'+f(m.s3)+'</td><td>'+esc(r.nbm)+'</td><td>'+(m.mob??'–')+'</td><td><button class="btn" data-i="'+i+'">Delete</button></td></tr>'});
+$('#lst').innerHTML=l}
+$('#lst').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;
+const r=recs[+b.dataset.i];if(!confirm_(r))return});
+let pend=null;
+function confirm_(r){const b=document.querySelector('button[data-i="'+recs.indexOf(r)+'"]');
+if(pend!==r){pend=r;b.textContent='Confirm?';setTimeout(()=>{pend=null;if(b.isConnected)b.textContent='Delete'},3000);return false}
+pend=null;(async()=>{try{if(canDb)await col.doc(r._id).delete();else{recs=recs.filter(x=>x!==r);render()}}catch(e){$('#st').textContent='Delete not permitted.'}})();return true}
+$('#csv').onclick=async()=>{
+if(!dl){$('#st').textContent='Downloads are not available here.';return}
+const keys=['id','age','parity','grp','gcl','proc','an','dm','risk','solid','meal','clear','sched','start','carb','wr','by','sep','cf','nbm','doc','delay','why','th','adv','end','mob','notes'];
+const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+const rows=[keys.concat(['solid_fast_h','clear_fast_h','time_to_mobilise_h']).map(q).join(',')];
+recs.forEach(r=>{const m=metrics(r);rows.push(keys.map(k=>q(r[k])).concat([q(m.s),q(m.c),q(m.mob)]).join(','))});
+try{await dl.save({filename:'fasting-audit-'+new Date().toISOString().slice(0,10)+'.csv',data:'\ufeff'+rows.join('\n')})}catch(e){}};
+(async()=>{
+$('#st').textContent=status();
+try{dl=await claude.use('downloads')}catch(e){}
+try{const db=await claude.use('db');if(db){col=db.collection('records');canDb=true;
+col.onSnapshot(s=>{recs=s.docs.map(d=>({...d.data(),_id:d.id})).sort((a,b)=>(b.created||0)-(a.created||0));$('#st').textContent=status();if(!$('#v2').hidden)render()},()=>{canDb=false;$('#st').textContent=status()})}}catch(e){}
+$('#st').textContent=status();render();
+})();
+
+/* Surgery log book */
+const LF=$('#lf'),E=LF.elements;
+let lrecs=[],lcol=null,lpend=null;
+const gr=r=>r.cat==='LSCS'?(r.lt||''):(r.gm||'');
+function lvis(){const l=E.cat.value==='LSCS';$('#lsw').hidden=!l;$('#gmw').hidden=l;$('#tw').hidden=l;E.type.required=!l}
+function ltoday(){const d=new Date();E.date.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function lstat(){$('#lgst').textContent=lcol?'Private: saved to your own area of this app. Other viewers of the app cannot see these entries.':'Private storage not available: entries are kept in this session only. Download the CSV before closing.'}
+E.cat.onchange=lvis;
+lvis();ltoday();lstat();
+$('#lsave').onclick=async()=>{
+if(!LF.reportValidity())return;
+const r=Object.fromEntries(new FormData(LF));if(r.cat==='LSCS'){delete r.gm;r.type='LSCS'}else delete r.lt;r.created=Date.now();
+const id=crypto.randomUUID?crypto.randomUUID():String(Date.now());
+try{if(lcol)await lcol.doc(id).set(r);else lrecs.push({...r,_id:id})}catch(e){$('#lgst').textContent='Could not save: '+(e.message||e.code||'error');return}
+LF.reset();lvis();ltoday();lrender();$('#lgst').textContent='Saved.';setTimeout(lstat,2000)};
+$('#lclr').onclick=()=>{LF.reset();lvis();ltoday()};
+$('#q').oninput=()=>lrender();
+function lsorted(){return lrecs.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0))}
+function lrender(){
+const qq=$('#q').value.toLowerCase(),all=lsorted();
+const c=(cat,g)=>all.filter(r=>r.cat===cat&&gr(r)===g).length;
+$('#lsum').textContent='Total '+all.length+' · LSCS emergency '+c('LSCS','Emergency')+' · LSCS elective '+c('LSCS','Elective')+' · Gynae major '+c('Gynaecology','Major')+' · Gynae minor '+c('Gynaecology','Minor');
+const mo={};all.forEach(r=>{const m=(r.date||'').slice(0,7)||'n/a';const o=mo[m]||(mo[m]=[0,0,0,0]);o[r.cat==='LSCS'?(gr(r)==='Emergency'?0:1):(gr(r)==='Major'?2:3)]++});
+let t='<tr><th>Month</th><th>LSCS emergency</th><th>LSCS elective</th><th>Gynae major</th><th>Gynae minor</th><th>Total</th></tr>';
+Object.keys(mo).sort().reverse().forEach(m=>{const o=mo[m];t+='<tr><td>'+esc(m)+'</td><td>'+o.join('</td><td>')+'</td><td>'+(o[0]+o[1]+o[2]+o[3])+'</td></tr>'});
+$('#lmo').innerHTML=t;
+const v=all.filter(r=>!qq||[r.name,r.bht,r.type,r.ind].some(x=>String(x||'').toLowerCase().includes(qq)));
+let h='<tr><th>Date</th><th>Name</th><th>BHT</th><th>Age</th><th>Category</th><th>Class</th><th>Surgery</th><th>Indication</th><th>Anaesthesia</th><th>Role</th><th></th></tr>';
+v.forEach(r=>{h+='<tr><td>'+esc(r.date)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.bht)+'</td><td>'+esc(r.age)+'</td><td>'+esc(r.cat)+'</td><td>'+esc(gr(r))+'</td><td>'+esc(r.type)+'</td><td>'+esc(r.ind)+'</td><td>'+esc(r.ma)+'</td><td>'+esc(r.role)+'</td><td><button class="btn" data-l="'+esc(r._id)+'">Delete</button></td></tr>'});
+$('#ltb').innerHTML=h;if(!$('#v4').hidden)crender()}
+$('#ltb').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;const id=b.dataset.l;
+if(lpend!==id){lpend=id;b.textContent='Confirm?';setTimeout(()=>{lpend=null;if(b.isConnected)b.textContent='Delete'},3000);return}
+lpend=null;(async()=>{try{if(lcol)await lcol.doc(id).delete();else{lrecs=lrecs.filter(x=>x._id!==id);lrender()}}catch(x){$('#lgst').textContent='Delete failed.'}})()});
+$('#lcsv').onclick=async()=>{
+if(!dl){$('#lgst').textContent='Downloads are not available here.';return}
+const k=['date','name','bht','age','cat','lt','gm','type','ind','ma','role'],q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+const rows=[k.map(q).join(',')];lsorted().forEach(r=>rows.push(k.map(x=>q(r[x])).join(',')));
+try{await dl.save({filename:'surgery-log-'+new Date().toISOString().slice(0,10)+'.csv',data:'\ufeff'+rows.join('\n')})}catch(e){}};
+(async()=>{
+try{const db=await claude.use('db'),u=await claude.use('user');const uid=db&&u?await u.id():null;
+if(uid){lcol=db.collection('data/users/'+uid+'/logbook');
+lcol.onSnapshot(s=>{lrecs=s.docs.map(d=>({...d.data(),_id:d.id}));lstat();lrender()},()=>{lcol=null;lstat()})}}catch(e){}
+lstat();
+})();
+/* Calendar */
+const HOL={};
+function ld(y,s){s.split(';').forEach(x=>{const a=x.split('|');HOL[y+'-'+a[0]]={n:a[1],p:a[2]==='1'}})}
+ld(2026,'01-03|Duruthu Full Moon Poya|1;01-15|Tamil Thai Pongal Day|0;02-01|Nawam Full Moon Poya|1;02-04|Independence Day|0;02-15|Maha Sivarathri Day|0;03-02|Medin Full Moon Poya|1;03-21|Id-Ul-Fitr|0;04-01|Bak Full Moon Poya|1;04-03|Good Friday|0;04-13|Day Prior to Sinhala and Tamil New Year|0;04-14|Sinhala and Tamil New Year Day|0;05-01|Vesak Full Moon Poya / May Day|1;05-02|Day Following Vesak Full Moon Poya|0;05-28|Id-Ul-Alha|0;05-30|Adhi Poson Full Moon Poya|1;06-29|Poson Full Moon Poya|1;07-29|Esala Full Moon Poya|1;08-26|Milad-Un-Nabi|0;08-27|Nikini Full Moon Poya|1;09-26|Binara Full Moon Poya|1;10-25|Vap Full Moon Poya|1;11-08|Deepavali Festival Day|0;11-24|Il Full Moon Poya|1;12-23|Unduvap Full Moon Poya|1;12-25|Christmas Day|0');
+ld(2027,'01-15|Tamil Thai Pongal Day|0;01-22|Duruthu Full Moon Poya|1;02-04|Independence Day|0;02-20|Navam Full Moon Poya|1;03-06|Maha Sivarathri Day|0;03-10|Id-Ul-Fitr (Ramazan Festival Day)|0;03-22|Madin Full Moon Poya|1;03-26|Good Friday|0;04-13|Day Prior to Sinhala and Tamil New Year|0;04-14|Sinhala and Tamil New Year Day|0;04-20|Bak Full Moon Poya|1;05-01|May Day (International Workers\u2019 Day)|0;05-17|Id-Ul-Alha (Hadji Festival Day)|0;05-19|Vesak Full Moon Poya|1;05-20|Day Following Vesak Full Moon Poya|0;06-18|Poson Full Moon Poya|1;07-18|Esala Full Moon Poya|1;08-15|Milad-Un-Nabi (Holy Prophet\u2019s Birthday)|0;08-16|Nikini Full Moon Poya|1;09-15|Binara Full Moon Poya|1;10-15|Vap Full Moon Poya|1;10-28|Deepavali Festival Day|0;11-13|Il Full Moon Poya|1;12-13|Unduvap Full Moon Poya|1;12-25|Christmas Day|0');
+/* Casualty duty rota: repeats every 28 days from 2 Dec 2026; offsets (days) taken from the circled dates on the ward calendar */
+const DUTY0=Date.UTC(2026,11,2),DOFF=[0,3,4,8,12,20,23];
+function isDuty(k){const a=k.split('-').map(Number),df=Math.round((Date.UTC(a[0],a[1]-1,a[2])-DUTY0)/864e5);return df>=0&&DOFF.includes(df%28)}
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let cy=new Date().getFullYear(),cm=new Date().getMonth(),csel=null;
+const ymd=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+function cidx(r){return r.cat==='LSCS'?(gr(r)==='Emergency'?0:1):(gr(r)==='Major'?2:3)}
+function crender(){
+$('#cmo').textContent=MN[cm]+' '+cy;
+const by={};lrecs.forEach(r=>{(by[r.date]=by[r.date]||[]).push(r)});
+const n=new Date(),today=ymd(n.getFullYear(),n.getMonth(),n.getDate()),first=(new Date(cy,cm,1).getDay()+6)%7,dim=new Date(cy,cm+1,0).getDate();
+let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<b>'+d+'</b>').join('');
+for(let i=0;i<first;i++)h+='<span></span>';
+for(let d=1;d<=dim;d++){const k=ymd(cy,cm,d),c=[0,0,0,0];(by[k]||[]).forEach(r=>c[cidx(r)]++);
+const hl=HOL[k],du=isDuty(k);
+h+='<button type="button" data-d="'+k+'" title="'+esc((hl?hl.n:'')+(du?' · Casualty duty':''))+'" class="'+(k===today?'t ':'')+(k===csel?'s':'')+'"><span class="dn'+(du?' d':'')+(hl?(hl.p?' y':' h'):'')+'">'+d+'</span>'+c.map((x,i)=>x?'<i class="c'+i+'">'+x+'</i>':'').join('')+'</button>'}
+{const nx=[];for(let i=0;i<60&&nx.length<3;i++){const t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i),kk=ymd(t.getFullYear(),t.getMonth(),t.getDate());if(isDuty(kk))nx.push(kk)}$('#cdu').textContent='Next casualty duty: '+(nx.join(', ')||'–')}
+$('#cg').innerHTML=h;cday()}
+function cday(){
+const rs=csel?lsorted().filter(r=>r.date===csel):[];
+$('#cdt').textContent=csel?'Cases on '+csel+' ('+rs.length+')':'Tap a day to see cases';
+const hh=csel&&HOL[csel],dd=csel&&isDuty(csel);$('#cin').textContent=csel?[hh?(hh.p?'Poya day: ':'Public holiday: ')+hh.n:'',dd?'Casualty duty day':''].filter(Boolean).join(' · '):'';
+let h='<tr><th>Name</th><th>BHT</th><th>Age</th><th>Category</th><th>Class</th><th>Surgery</th><th>Indication</th><th>Anaesthesia</th><th>Role</th></tr>';
+rs.forEach(r=>{h+='<tr><td>'+esc(r.name)+'</td><td>'+esc(r.bht)+'</td><td>'+esc(r.age)+'</td><td>'+esc(r.cat)+'</td><td>'+esc(gr(r))+'</td><td>'+esc(r.type)+'</td><td>'+esc(r.ind)+'</td><td>'+esc(r.ma)+'</td><td>'+esc(r.role)+'</td></tr>'});
+$('#cls').innerHTML=rs.length?h:''}
+$('#cg').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;csel=b.dataset.d;crender()});
+$('#cpv').onclick=()=>{cm--;if(cm<0){cm=11;cy--}crender()};
+$('#cnx').onclick=()=>{cm++;if(cm>11){cm=0;cy++}crender()};
+$('#ctd').onclick=()=>{const n=new Date();cy=n.getFullYear();cm=n.getMonth();csel=ymd(cy,cm,n.getDate());crender()};
+</script>
+</body>
+</html>
