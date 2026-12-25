@@ -179,9 +179,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--hd2)}
 <div class="wr" id="wm-crl" hidden><span class="wl l0">Scan date</span><span class="wi"><input type="date" id="crd"><input type="number" id="crm" min="1" max="120" step="0.1" placeholder="0"><small>CRL mm</small></span></div>
 <p class="note" id="crt"></p>
 <div class="wr"><span class="wl l1">LMP</span><span class="wi"><input type="date" id="wlmp"></span></div>
-<div class="wr"><span class="wl l2">Conception</span><span class="wi"><input type="date" id="wcon"></span></div>
-<div class="wr"><span class="wl l3">2nd Trimester</span><span class="wi"><input type="date" id="w2"></span></div>
-<div class="wr"><span class="wl l4">3rd Trimester</span><span class="wi"><input type="date" id="w3"></span></div>
 <div class="wr"><span class="wl l5">EDD</span><span class="wi"><input type="date" id="wedd"></span></div>
 <div class="wr"><span class="wl l6">TimeMachine ⇔</span><span class="wi"><input type="number" id="wtw" min="-60" max="60" placeholder="0"><small>weeks</small><input type="number" id="wtd" min="-6" max="6" placeholder="0"><small>days</small></span></div>
 <div class="wr"><span class="wl l7">EGA</span><span class="wi"><input type="number" id="wgw" min="0" max="45" placeholder="0"><small>weeks</small><input type="number" id="wgd" min="0" max="6" placeholder="0"><small>days</small></span></div>
@@ -366,7 +363,7 @@ function wset(e,a){if(e==null||isNaN(e))return;W.e=e;W.anchor=a||'';wrender()}
 function wput(id,v){const el=wg(id);if(el!==document.activeElement)el.value=v}
 function wrender(){
 if(W.e!=null){const e=W.e,ga=wref()-e;
-wput('wlmp',dstr(e-(W.c-28)));wput('wcon',dstr(e+14));wput('w2',dstr(e+98));wput('w3',dstr(e+196));wput('wedd',dstr(e+280));
+wput('wlmp',dstr(e-(W.c-28)));wput('wedd',dstr(e+280));
 wput('wgw',ga>=0?Math.floor(ga/7):'');wput('wgd',ga>=0?ga%7:'')}
 wsum()}
 function wsum(){
@@ -377,7 +374,7 @@ const tri=ga<0?'':ga<98?'1st trimester':ga<196?'2nd trimester':'3rd trimester';
 const term=ga<259?'':ga<273?'Early term':ga<287?'Full term':ga<294?'Late term':'Post-term';
 s.innerHTML=`<div>EDD: <b>${wfmt(edd)}</b></div><div>On ${wfmt(ref)}: <b>${ga<0?'before LMP':wwd(ga)}</b>${tri?' · '+tri:''}</div><div>${left>=0?left+' days to EDD':(-left)+' days past EDD'}</div>${term?`<div><span class="chip">${term}</span></div>`:''}`}
 function wdate(id,off,a){wg(id).addEventListener('change',()=>{const d=dnum(wg(id).value);if(d==null)return;if(a==='lmp'){W.lmp=d;wset(d+(W.c-28),'lmp')}else wset(d-off,'')})}
-wdate('wlmp',0,'lmp');wdate('wcon',14);wdate('w2',98);wdate('w3',196);wdate('wedd',280);
+wdate('wlmp',0,'lmp');wdate('wedd',280);
 function wga(){const w=wg('wgw').value;if(w==='')return;wset(wref()-(Number(w)*7+Number(wg('wgd').value||0)),'')}
 wg('wgw').addEventListener('input',wga);wg('wgd').addEventListener('input',wga);
 function wtm(){W.off=Number(wg('wtw').value||0)*7+Number(wg('wtd').value||0);wrender()}
