@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>German Sri Lanka Friendship Hospital for Women Unit A Data Collection</title>
-<meta name="claude:search" content="Data collection app for a ward clinical audit of preoperative fasting (ERAS) in elective gynaecological surgery and caesarean section. Enter one record per patient, see fasting times and compliance with standards, and export CSV. Similar to an audit proforma or REDCap-style form. A separate private tab keeps a surgical logbook of operations: date, BHT, age, LSCS emergency or elective, gynaecology major or minor, indication, anaesthesia, role, monthly totals and a calendar view with Sri Lankan public holidays, Poya days and a four-weekly casualty duty rota. A Wheel tab calculates EDD and gestational age from LMP, ultrasound, IVF transfer or CRL.">
+<meta name="claude:search" content="Data collection app for a ward clinical audit of preoperative fasting (ERAS) in elective gynaecological surgery and caesarean section. Enter one record per patient, see fasting times and compliance with standards, and export CSV. Similar to an audit proforma or REDCap-style form. A separate private tab keeps a surgical logbook of operations: date, BHT, age, LSCS emergency or elective, gynaecology major or minor, indication, anaesthesia, role, monthly totals and a calendar view with Sri Lankan public holidays, Poya days and a four-weekly casualty duty rota. A Wheel tab calculates EDD and gestational age from LMP, ultrasound, IVF transfer or CRL. A High risk tab keeps private gynaecology and obstetric high-risk patient lists with review dates.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f7f5;--card:#fff;--tx:#1f2933;--mu:#64707d;--bd:#d9dde2;--ac:#0f766e;--act:#fff;--ok:#15803d;--bad:#b91c1c}
@@ -70,6 +70,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--hd2)}
 .wsum{margin-top:12px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(168,85,247,.2),rgba(236,72,153,.2));line-height:1.7}
 .chip{display:inline-block;padding:2px 12px;border-radius:999px;color:#fff;background:linear-gradient(90deg,#10b981,#0ea5e9);font-size:.82rem}
 #v5 .card{border-left-color:#d946ef}#v5 h2{color:#d946ef}
+.acc{width:100%;display:flex;align-items:center;gap:10px;padding:12px;border:0;border-radius:10px;color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-align:left}
+#ah-gyn{background:linear-gradient(90deg,#f43f5e,#ec4899)}#ah-obs{background:linear-gradient(90deg,#0ea5e9,#14b8a6)}
+.acc .n{margin-left:auto;font-weight:600;font-size:.82rem;background:rgba(255,255,255,.25);padding:2px 10px;border-radius:999px}
+.acc .chev{transition:transform .2s}.acc[aria-expanded=true] .chev{transform:rotate(180deg)}
+.accb{padding-top:12px}.full{grid-column:1/-1}
+.hrc{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.hrc div{font-size:.88rem}.hrh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.hrd{font-size:.8rem;font-weight:600;padding:1px 10px;border-radius:999px;background:rgba(16,185,129,.22)}.hrd.o{background:rgba(239,68,68,.25);color:var(--bad)}.hrd.s{background:rgba(245,158,11,.28)}
+#v6 .card:nth-of-type(1){border-left-color:#f43f5e}#v6 .card:nth-of-type(2){border-left-color:#0ea5e9}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -77,7 +86,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--hd2)}
 <main>
 <h1>German Sri Lanka Friendship Hospital for Women Unit A Data Collection</h1>
 <p class="s">Elective gynaecological surgery and caesarean section · ERAS-based standards. In the fasting audit do not enter patient names; use the BHT only.</p>
-<div class="tabs"><button id="t3" class="on">Surgery log</button><button id="t4">Calendar</button><button id="t5">Wheel</button><button id="t1">Fasting audit</button></div>
+<div class="tabs"><button id="t3" class="on">Surgery log</button><button id="t4">Calendar</button><button id="t5">Wheel</button><button id="t6">High risk</button><button id="t1">Fasting audit</button></div>
 <p class="note" id="st" hidden></p>
 
 <section id="v1" hidden>
@@ -189,6 +198,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--hd2)}
 <p class="note">EDD = LMP + 280 days, adjusted by (cycle length − 28) days. TimeMachine shows the gestational age on a date from today. Nothing entered here is saved. Always confirm dating with your unit protocol (SLCOG, RCOG, ACOG).</p>
 </div>
 </section>
+
+<section id="v6" hidden>
+<p class="s">High risk patients. Tap Gynaecology or Obstetrics to open a box.</p>
+<div class="card"><button type="button" class="acc" id="ah-gyn" aria-expanded="false"><span>Gynaecology</span><span class="n" id="hn-gyn"></span><span class="chev">▾</span></button><div class="accb" id="ab-gyn" hidden></div></div>
+<div class="card"><button type="button" class="acc" id="ah-obs" aria-expanded="false"><span>Obstetrics</span><span class="n" id="hn-obs"></span><span class="chev">▾</span></button><div class="accb" id="ab-obs" hidden></div></div>
+<div class="row"><button class="btn p" id="hrcsv" type="button">Download CSV</button></div>
+<p class="note" id="hrst"></p>
+</section>
 </main>
 <script>
 /* Standalone mode: when not running inside Claude, keep data in this browser (localStorage) and download CSV files directly. */
@@ -225,8 +242,8 @@ function calc(){gvis();const d=Object.fromEntries(new FormData(F));const s=hrs(d
 $('#calc').textContent='Solid fast: '+(s??'–')+' h · Clear-fluid fast: '+(c??'–')+' h';
 const m=hrs(d.end,d.mob);$('#calc2').textContent='Time to mobilise: '+(m==null?'–':m<0?m+' h (check times)':m+' h')}
 F.addEventListener('input',calc);
-function tab(n){[1,3,4,5].forEach(i=>{$('#v'+i).hidden=n!=i;$('#t'+i).classList.toggle('on',n==i)});if(n==1)render();if(n==3)lrender();if(n==4)crender();if(n==5)wrender();$('#st').hidden=n!=1}
-$('#t1').onclick=()=>tab(1);$('#t3').onclick=()=>tab(3);$('#t4').onclick=()=>tab(4);$('#t5').onclick=()=>tab(5);
+function tab(n){[1,3,4,5,6].forEach(i=>{$('#v'+i).hidden=n!=i;$('#t'+i).classList.toggle('on',n==i)});if(n==1)render();if(n==3)lrender();if(n==4)crender();if(n==5)wrender();if(n==6)hrrender();$('#st').hidden=n!=1}
+$('#t1').onclick=()=>tab(1);$('#t3').onclick=()=>tab(3);$('#t4').onclick=()=>tab(4);$('#t5').onclick=()=>tab(5);$('#t6').onclick=()=>tab(6);
 $('#clr').onclick=()=>{F.reset();calc()};
 function metrics(r){const s=hrs(r.solid,r.start),c=hrs(r.clear,r.start),min=r.meal==='fatty'?8:6;
 return{s,c,s1:s==null?null:(s>=min&&s<=min+TOL),s2:r.cf==='Yes',s3:c==null?null:c<=4,
@@ -390,6 +407,49 @@ const g=Math.round(8.052*Math.sqrt(m)+23.73);wg('crt').textContent='GA by CRL: '
 wg('crd').addEventListener('change',wcrl);wg('crm').addEventListener('input',wcrl);
 wg('wrs').addEventListener('click',()=>{W.e=null;W.anchor='';W.lmp=null;W.off=0;W.c=28;document.querySelectorAll('#v5 input:not([type=range]),#v5 textarea').forEach(x=>x.value='');wg('wcy').value=28;wg('wcl').textContent=28;wg('crt').textContent='';wrender()});
 wsum();
+/* High risk patients */
+let hrr=[],hrcol=null,hrEdit={gyn:null,obs:null},hrpend=null;
+const HRF=[['name','Patient name','text'],['age','Age','number'],['phone','Patient contact no.','tel'],['review','Next review date','date'],['dx','Diagnosis','area'],['inv','Investigations','area']];
+const HRO=[['moh','MOH area','text'],['mohp','MOH contact no.','tel'],['phm','PHM area','text'],['phmp','PHM contact no.','tel']];
+function hrfld(x){const k=x[0],l=x[1],t=x[2];return t==='area'?`<div class='full'><label>${l}</label><textarea data-f='${k}' rows='2'></textarea></div>`:`<div><label>${l}</label><input data-f='${k}' type='${t}'${t==='number'?" min='0' max='120'":''}></div>`}
+function hrbuild(g){$('#ab-'+g).innerHTML=`<div class='g'>${HRF.concat(g==='obs'?HRO:[]).map(hrfld).join('')}</div><div class='row' style='margin:10px 0'><button type='button' class='btn p' data-s='${g}'>Save patient</button><button type='button' class='btn' data-c='${g}'>Clear</button></div><p class='note' id='hm-${g}'></p><div id='hl-${g}'></div>`}
+hrbuild('gyn');hrbuild('obs');
+const hrf=g=>[...$('#ab-'+g).querySelectorAll('[data-f]')];
+function hrclear(g){hrf(g).forEach(i=>i.value='');hrEdit[g]=null;$('#hm-'+g).textContent=''}
+async function hrsave(g){
+const r={grp:g};hrf(g).forEach(i=>{r[i.dataset.f]=i.value.trim()});
+if(!r.name){$('#hm-'+g).textContent='Enter the patient name.';return}
+const old=hrr.find(x=>x._id===hrEdit[g]),id=hrEdit[g]||(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
+r.created=old?old.created:Date.now();
+try{if(hrcol)await hrcol.doc(id).set(r);else{hrr=hrr.filter(x=>x._id!==id);hrr.push({...r,_id:id})}}catch(e){$('#hm-'+g).textContent='Could not save: '+(e.message||e.code||'error');return}
+hrclear(g);$('#hm-'+g).textContent='Saved.';hrrender()}
+function hredit(id){const r=hrr.find(x=>x._id===id);if(!r)return;const g=r.grp;hrf(g).forEach(i=>{i.value=r[i.dataset.f]||''});hrEdit[g]=id;$('#hm-'+g).textContent='Editing '+r.name+'. Change the details, then tap Save patient.';$('#ab-'+g).scrollIntoView({behavior:'smooth',block:'start'})}
+function hrdel(b,id){if(hrpend!==id){hrpend=id;b.textContent='Confirm?';setTimeout(()=>{hrpend=null;if(b.isConnected)b.textContent='Delete'},3000);return}
+hrpend=null;(async()=>{try{if(hrcol)await hrcol.doc(id).delete();else{hrr=hrr.filter(x=>x._id!==id);hrrender()}}catch(e){$('#hrst').textContent='Delete failed.'}})()}
+function hrrender(){
+const n=new Date(),today=ymd(n.getFullYear(),n.getMonth(),n.getDate()),w=new Date(n.getFullYear(),n.getMonth(),n.getDate()+7),soon=ymd(w.getFullYear(),w.getMonth(),w.getDate());
+const tel=v=>v?`<a href='tel:${esc(v.replace(/[^\d+]/g,''))}'>${esc(v)}</a>`:'-';
+['gyn','obs'].forEach(g=>{
+const rs=hrr.filter(r=>r.grp===g).sort((a,b)=>(a.review||'9999').localeCompare(b.review||'9999')||(a.name||'').localeCompare(b.name||''));
+const due=rs.filter(r=>r.review&&r.review<=soon).length;
+$('#hn-'+g).textContent=rs.length+(due?' · '+due+' due':'');
+$('#hl-'+g).innerHTML=rs.map(r=>{const c=!r.review?'':r.review<today?'o':r.review<=soon?'s':'';
+return `<div class='hrc'><div class='hrh'><b>${esc(r.name)}${r.age?', '+esc(r.age)+' y':''}</b><span class='hrd ${c}'>${r.review?'Review '+esc(r.review):'No review date'}</span></div><div>Diagnosis: ${esc(r.dx)||'-'}</div><div>Investigations: ${esc(r.inv)||'-'}</div><div>Contact: ${tel(r.phone)}</div>${g==='obs'?`<div>MOH: ${esc(r.moh)||'-'} (${tel(r.mohp)}) · PHM: ${esc(r.phm)||'-'} (${tel(r.phmp)})</div>`:''}<div class='row' style='margin-top:6px'><button type='button' class='btn' data-e='${esc(r._id)}'>Edit</button><button type='button' class='btn' data-x='${esc(r._id)}'>Delete</button></div></div>`}).join('')||`<p class='note'>No patients added yet.</p>`})}
+function hrstat(){$('#hrst').textContent=hrcol?(window.__local?'Saved in this browser only. Download the CSV regularly as a backup. ':'Private: saved to your own area of this app. ')+'These records contain patient details, so follow your hospital data-protection rules.':'Private storage not available: entries are kept in this session only. Download the CSV before closing.'}
+$('#v6').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+if(t.classList.contains('acc')){const g=t.id.slice(3),b=$('#ab-'+g),open=b.hidden;b.hidden=!open;t.setAttribute('aria-expanded',String(open));return}
+if(t.dataset.s)return hrsave(t.dataset.s);if(t.dataset.c)return hrclear(t.dataset.c);if(t.dataset.e)return hredit(t.dataset.e);if(t.dataset.x)return hrdel(t,t.dataset.x)});
+$('#hrcsv').addEventListener('click',async()=>{
+if(!dl){$('#hrst').textContent='Downloads are not available here.';return}
+const k=['grp','name','age','phone','dx','inv','review','moh','mohp','phm','phmp'],q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+const rows=[k.map(q).join(',')];hrr.slice().sort((a,b)=>(a.grp||'').localeCompare(b.grp||'')||(a.review||'9999').localeCompare(b.review||'9999')).forEach(r=>rows.push(k.map(x=>q(r[x])).join(',')));
+try{await dl.save({filename:'high-risk-patients-'+new Date().toISOString().slice(0,10)+'.csv',data:'\ufeff'+rows.join('\n')})}catch(e){}});
+(async()=>{
+try{const db=await claude.use('db'),u=await claude.use('user');const uid=db&&u?await u.id():null;
+if(uid){hrcol=db.collection('data/users/'+uid+'/highrisk');
+hrcol.onSnapshot(s=>{hrr=s.docs.map(d=>({...d.data(),_id:d.id}));hrstat();hrrender()},()=>{hrcol=null;hrstat()})}}catch(e){}
+hrstat();hrrender();
+})();
 </script>
 </body>
 </html>
