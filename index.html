@@ -77,10 +77,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--hd2)}
 <main>
 <h1>German Sri Lanka Friendship Hospital for Women Unit A Data Collection</h1>
 <p class="s">Elective gynaecological surgery and caesarean section · ERAS-based standards. In the fasting audit do not enter patient names; use the BHT only.</p>
-<div class="tabs"><button id="t1" class="on">Fasting audit</button><button id="t3">Surgery log</button><button id="t4">Calendar</button><button id="t5">Wheel</button></div>
-<p class="note" id="st"></p>
+<div class="tabs"><button id="t3" class="on">Surgery log</button><button id="t4">Calendar</button><button id="t5">Wheel</button><button id="t1">Fasting audit</button></div>
+<p class="note" id="st" hidden></p>
 
-<section id="v1">
+<section id="v1" hidden>
 <form id="f" onsubmit="return false">
 <div class="card"><h2>A. Patient and procedure</h2><div class="g">
 <div><label>BHT</label><input name="id" required></div>
@@ -136,7 +136,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--hd2)}
 </section>
 </section>
 
-<section id="v3" hidden>
+<section id="v3">
 <div class="card"><h2>Surgery log book (private)</h2>
 <p class="note" id="lgst"></p>
 <form id="lf" onsubmit="return false"><div class="g">
@@ -225,7 +225,7 @@ function calc(){gvis();const d=Object.fromEntries(new FormData(F));const s=hrs(d
 $('#calc').textContent='Solid fast: '+(s??'–')+' h · Clear-fluid fast: '+(c??'–')+' h';
 const m=hrs(d.end,d.mob);$('#calc2').textContent='Time to mobilise: '+(m==null?'–':m<0?m+' h (check times)':m+' h')}
 F.addEventListener('input',calc);
-function tab(n){[1,3,4,5].forEach(i=>{$('#v'+i).hidden=n!=i;$('#t'+i).classList.toggle('on',n==i)});if(n==1)render();if(n==3)lrender();if(n==4)crender();if(n==5)wrender()}
+function tab(n){[1,3,4,5].forEach(i=>{$('#v'+i).hidden=n!=i;$('#t'+i).classList.toggle('on',n==i)});if(n==1)render();if(n==3)lrender();if(n==4)crender();if(n==5)wrender();$('#st').hidden=n!=1}
 $('#t1').onclick=()=>tab(1);$('#t3').onclick=()=>tab(3);$('#t4').onclick=()=>tab(4);$('#t5').onclick=()=>tab(5);
 $('#clr').onclick=()=>{F.reset();calc()};
 function metrics(r){const s=hrs(r.solid,r.start),c=hrs(r.clear,r.start),min=r.meal==='fatty'?8:6;
