@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>German Sri Lanka Friendship Hospital for Women Unit A Data Collection</title>
-<meta name="claude:search" content="Data collection app for a ward clinical audit of preoperative fasting (ERAS) in elective gynaecological surgery and caesarean section. Enter one record per patient, see fasting times and compliance with standards, and export CSV. Similar to an audit proforma or REDCap-style form. A separate private tab keeps a surgical logbook of operations: date, BHT, age, LSCS emergency or elective, gynaecology major or minor, indication, anaesthesia, role, monthly totals and a calendar view with Sri Lankan public holidays, Poya days and a four-weekly casualty duty rota. A Wheel tab calculates EDD and gestational age from LMP, ultrasound, IVF transfer or CRL. A High risk tab keeps private gynaecology and obstetric high-risk patient lists with review dates.">
+<meta name="claude:search" content="Data collection app for a ward clinical audit of preoperative fasting (ERAS) in elective gynaecological surgery and caesarean section. Enter one record per patient, see fasting times and compliance with standards, and export CSV. Similar to an audit proforma or REDCap-style form. A separate private tab keeps a surgical logbook of operations: date, BHT, age, LSCS emergency or elective, gynaecology major or minor, indication, anaesthesia, role, monthly totals and a calendar view with Sri Lankan public holidays, Poya days and a four-weekly casualty duty rota. A Wheel tab calculates EDD and gestational age from LMP, ultrasound, IVF transfer or CRL. A High risk tab keeps private gynaecology and obstetric high-risk patient lists with review dates and a reminder bell for reviews due.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f7f5;--card:#fff;--tx:#1f2933;--mu:#64707d;--bd:#d9dde2;--ac:#0f766e;--act:#fff;--ok:#15803d;--bad:#b91c1c}
@@ -79,11 +79,21 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--hd2)}
 .hrc div{font-size:.88rem}.hrh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
 .hrd{font-size:.8rem;font-weight:600;padding:1px 10px;border-radius:999px;background:rgba(16,185,129,.22)}.hrd.o{background:rgba(239,68,68,.25);color:var(--bad)}.hrd.s{background:rgba(245,158,11,.28)}
 #v6 .card:nth-of-type(1){border-left-color:#f43f5e}#v6 .card:nth-of-type(2){border-left-color:#0ea5e9}
+#bell{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:50;width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+#bell.r{animation:ring 1.2s ease-in-out 3}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-6deg)}}
+#bn{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#dc2626;font-size:.72rem;font-weight:700;line-height:16px;padding:0 4px;border:2px solid #ef4444}
+#bp{position:fixed;top:calc(env(safe-area-inset-top,0px) + 62px);right:12px;left:12px;max-width:420px;margin-left:auto;z-index:50;max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.bi{border-bottom:1px solid var(--bd);padding:8px 2px;display:flex;gap:8px;align-items:center}.bi:last-child{border:0}.bi .bt{flex:1;cursor:pointer}
+.call{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-left:6px;border-radius:50%;background:#16a34a;color:#fff;text-decoration:none;font-size:.8rem;vertical-align:middle}
+h1{padding-right:64px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
+<button type="button" id="bell" aria-label="Review reminders">🔔<span id="bn" hidden>0</span></button>
+<div id="bp" hidden></div>
 <h1>German Sri Lanka Friendship Hospital for Women Unit A Data Collection</h1>
 <p class="s">Elective gynaecological surgery and caesarean section · ERAS-based standards. In the fasting audit do not enter patient names; use the BHT only.</p>
 <div class="tabs"><button id="t3" class="on">Surgery log</button><button id="t4">Calendar</button><button id="t5">Wheel</button><button id="t6">High risk</button><button id="t1">Fasting audit</button></div>
@@ -428,13 +438,13 @@ function hrdel(b,id){if(hrpend!==id){hrpend=id;b.textContent='Confirm?';setTimeo
 hrpend=null;(async()=>{try{if(hrcol)await hrcol.doc(id).delete();else{hrr=hrr.filter(x=>x._id!==id);hrrender()}}catch(e){$('#hrst').textContent='Delete failed.'}})()}
 function hrrender(){
 const n=new Date(),today=ymd(n.getFullYear(),n.getMonth(),n.getDate()),w=new Date(n.getFullYear(),n.getMonth(),n.getDate()+7),soon=ymd(w.getFullYear(),w.getMonth(),w.getDate());
-const tel=v=>v?`<a href='tel:${esc(v.replace(/[^\d+]/g,''))}'>${esc(v)}</a>`:'-';
+const tel=v=>v?esc(v)+callBtn(v):'-';
 ['gyn','obs'].forEach(g=>{
 const rs=hrr.filter(r=>r.grp===g).sort((a,b)=>(a.review||'9999').localeCompare(b.review||'9999')||(a.name||'').localeCompare(b.name||''));
 const due=rs.filter(r=>r.review&&r.review<=soon).length;
 $('#hn-'+g).textContent=rs.length+(due?' · '+due+' due':'');
 $('#hl-'+g).innerHTML=rs.map(r=>{const c=!r.review?'':r.review<today?'o':r.review<=soon?'s':'';
-return `<div class='hrc'><div class='hrh'><b>${esc(r.name)}${r.age?', '+esc(r.age)+' y':''}</b><span class='hrd ${c}'>${r.review?'Review '+esc(r.review):'No review date'}</span></div><div>Diagnosis: ${esc(r.dx)||'-'}</div><div>Investigations: ${esc(r.inv)||'-'}</div><div>Contact: ${tel(r.phone)}</div>${g==='obs'?`<div>MOH: ${esc(r.moh)||'-'} (${tel(r.mohp)}) · PHM: ${esc(r.phm)||'-'} (${tel(r.phmp)})</div>`:''}<div class='row' style='margin-top:6px'><button type='button' class='btn' data-e='${esc(r._id)}'>Edit</button><button type='button' class='btn' data-x='${esc(r._id)}'>Delete</button></div></div>`}).join('')||`<p class='note'>No patients added yet.</p>`})}
+return `<div class='hrc'><div class='hrh'><b>${esc(r.name)}${r.age?', '+esc(r.age)+' y':''}</b><span class='hrd ${c}'>${r.review?'Review '+esc(r.review):'No review date'}</span></div><div>Diagnosis: ${esc(r.dx)||'-'}</div><div>Investigations: ${esc(r.inv)||'-'}</div><div>Contact: ${tel(r.phone)}</div>${g==='obs'?`<div>MOH: ${esc(r.moh)||'-'} (${tel(r.mohp)}) · PHM: ${esc(r.phm)||'-'} (${tel(r.phmp)})</div>`:''}<div class='row' style='margin-top:6px'><button type='button' class='btn' data-e='${esc(r._id)}'>Edit</button><button type='button' class='btn' data-x='${esc(r._id)}'>Delete</button></div></div>`}).join('')||`<p class='note'>No patients added yet.</p>`});bellrender()}
 function hrstat(){$('#hrst').textContent=hrcol?(window.__local?'Saved in this browser only. Download the CSV regularly as a backup. ':'Private: saved to your own area of this app. ')+'These records contain patient details, so follow your hospital data-protection rules.':'Private storage not available: entries are kept in this session only. Download the CSV before closing.'}
 $('#v6').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
 if(t.classList.contains('acc')){const g=t.id.slice(3),b=$('#ab-'+g),open=b.hidden;b.hidden=!open;t.setAttribute('aria-expanded',String(open));return}
@@ -450,6 +460,17 @@ if(uid){hrcol=db.collection('data/users/'+uid+'/highrisk');
 hrcol.onSnapshot(s=>{hrr=s.docs.map(d=>({...d.data(),_id:d.id}));hrstat();hrrender()},()=>{hrcol=null;hrstat()})}}catch(e){}
 hrstat();hrrender();
 })();
+/* Review reminders (bell) */
+function callBtn(v){return `<a class='call' href='tel:${esc(String(v).replace(/[^\d+]/g,''))}' aria-label='Call'>📞</a>`}
+function hrdue(){const t=tdn(),a=[];hrr.forEach(r=>{if(!r.review)return;const d=dnum(r.review)-t;if(d<=7)a.push({r,d})});return a.sort((x,y)=>x.d-y.d)}
+function bellrender(){
+const a=hrdue(),b=$('#bn');b.textContent=a.length;b.hidden=!a.length;$('#bell').classList.toggle('r',a.length>0);
+const lab=d=>d<0?'Overdue by '+(-d)+' day'+(d===-1?'':'s'):d===0?'Due today':'Due in '+d+' day'+(d===1?'':'s');
+$('#bp').innerHTML='<b>Review reminders</b>'+(a.length?a.map(x=>`<div class='bi'><div class='bt' data-g='${x.r.grp}'><b>${esc(x.r.name)}</b> <small>(${x.r.grp==='obs'?'Obstetrics':'Gynaecology'})</small><br><span class='hrd ${x.d<0?'o':'s'}'>${lab(x.d)} · ${esc(x.r.review)}</span></div>${x.r.phone?callBtn(x.r.phone):''}</div>`).join(''):`<p class='note'>No reviews due in the next 7 days.</p>`)}
+$('#bell').addEventListener('click',()=>{$('#bp').hidden=!$('#bp').hidden});
+$('#bp').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(!t)return;const g=t.dataset.g;$('#bp').hidden=true;tab(6);if($('#ab-'+g).hidden)$('#ah-'+g).click()});
+document.addEventListener('click',e=>{if(!e.target.closest('#bp')&&!e.target.closest('#bell'))$('#bp').hidden=true});
+bellrender();
 </script>
 </body>
 </html>
