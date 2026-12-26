@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>German Sri Lanka Friendship Hospital for Women Unit A Data Collection</title>
-<meta name="claude:search" content="Data collection app for a ward clinical audit of preoperative fasting (ERAS) in elective gynaecological surgery and caesarean section. Enter one record per patient, see fasting times and compliance with standards, and export CSV. Similar to an audit proforma or REDCap-style form. A separate private tab keeps a surgical logbook of operations: date, BHT, age, LSCS emergency or elective, gynaecology major or minor, indication, anaesthesia, role, monthly totals and a calendar view with Sri Lankan public holidays, Poya days and a four-weekly casualty duty rota. A Wheel tab calculates EDD and gestational age from LMP, ultrasound, IVF transfer or CRL. A High risk tab keeps private gynaecology and obstetric high-risk patient lists with review dates and a reminder bell for reviews due.">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f7f5;--card:#fff;--tx:#1f2933;--mu:#64707d;--bd:#d9dde2;--ac:#0f766e;--act:#fff;--ok:#15803d;--bad:#b91c1c}
@@ -88,18 +88,143 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--hd2)}
 .call{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-left:6px;border-radius:50%;background:#16a34a;color:#fff;text-decoration:none;font-size:.8rem;vertical-align:middle}
 h1{padding-right:64px}
 [hidden]{display:none!important}
+:root{--bg:#f3f7fb;--tx:#142e4a;--mu:#546981;--bd:#d5e0eb;--ac:#007b78;--hd2:#087c84}
+body{background:var(--bg);font-family:"Segoe UI",system-ui,sans-serif}
+main{max-width:1100px;padding:0 24px 42px}
+header,.brand,h2,.btn,.tabs button{display:flex;align-items:center;gap:10px}
+header{position:relative;min-height:78px;gap:16px}
+.brand{font-size:18px;font-weight:700;letter-spacing:-.4px;margin-right:auto}
+.brand svg{width:42px;height:42px;flex:none}
+header strong{color:var(--ac);background:color-mix(in srgb,var(--ac) 11%,var(--card));border-radius:20px;padding:6px 15px;white-space:nowrap;font-size:14px}
+#bell{position:relative;top:auto;right:auto;background:var(--card);border:1px solid var(--bd);box-shadow:none;color:var(--tx);display:grid;place-items:center;flex:none}
+#bp{position:absolute;top:95%;right:0}
+svg:not(.scene,.brand svg){width:21px;height:21px;flex:none}
+.banner{position:relative;background:linear-gradient(108deg,#10375f,#066882 47%,#25b8b4 77%,#9ce9cc);border-radius:21px;overflow:hidden;color:white}
+.scene{position:absolute;right:0;bottom:0;height:100%}
+.banner div{position:relative;padding:26px 32px}
+.banner small{font-weight:700;color:#a2f5e7;letter-spacing:2px;font-size:11px}
+h1{background:none;box-shadow:none;padding:0;font-size:36px;letter-spacing:-1px;margin:2px 0}
+time{color:#ddf7ff;font-size:14px}
+.tabs{margin:18px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tabs button,.btn{justify-content:center;font-weight:600;transition:background .15s,box-shadow .15s;border-radius:11px;padding:11px 16px}
+.tabs button{--tone:#007b78;padding:14px 2px}
+#t4{--tone:#305fc8}#t5{--tone:#8144c4}#t6{--tone:#cb365c}#t1{--tone:#b4590a}
+.tabs svg{color:var(--tone)}
+.tabs button.on,.btn.p{background:var(--tone,var(--ac));color:white;box-shadow:0 4px 10px #09375818}
+.tabs .on svg{color:white}
+button:hover{filter:brightness(.95);box-shadow:0 3px 8px #13294218}
+.card{border:1px solid var(--bd)!important;box-shadow:0 5px 16px #16335107;border-radius:18px;padding:23px 26px;margin-bottom:18px}
+.card h2{font-size:20px;letter-spacing:-.45px;color:var(--tx)!important;margin-bottom:17px}
+#v3 h2 svg{background:#d6f7ef;color:#00786b;padding:7px;width:34px;height:34px;border-radius:10px}
+#v3 .card+ .card h2 svg{background:#eae5ff;color:#7246c8}
+#lgst{margin:-9px 0 18px 44px}
+.g{gap:17px 20px;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr))}
+.g>div,.wi,input,select{min-width:0}
+label{font-weight:600;color:var(--tx);margin-bottom:6px;font-size:14px}
+label:has(+ :required)::after{content:" *";color:#de365c}
+input,select,textarea{background:var(--card);border-radius:9px;padding:10px 12px;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+#lf .g{grid-template-columns:repeat(4,minmax(0,1fr))}
+#lf .g>div:has([name=ind]),#tw{grid-column:span 2}
+#lf .row{margin-top:22px!important;gap:12px}
+#lsum{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+#lsum span{padding:13px 15px;border-radius:12px;background:#d6f6ef;color:#03645d;font-size:13px}
+#lsum span:nth-child(2){background:#ffe5ea;color:#af264d}
+#lsum span:nth-child(3){background:#e1edff;color:#2456ae}
+#lsum span:nth-child(4){background:#efe6ff;color:#7137b6}
+#lsum span:nth-child(5){background:#fff0d4;color:#93500b}
+#lsum b{display:block;font-size:25px}
+th,td{padding:10px}th{background:var(--bg)}
+#v2{margin-top:20px}
+#v3 .row:has(#q){justify-content:space-between;margin:18px 0!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1b2b;--card:#192a40;--bd:#354963;--ac:#56e3cc;--hd2:#86d9ff}.btn.p{background:#007b78}.tabs button:not(.on) svg{color:color-mix(in srgb,var(--tone),white 45%)}}
+@media(max-width:850px){
+main{padding:0 14px 30px}.scene{right:-72px}.banner div{background:linear-gradient(90deg,#12365f 8%,transparent 80%)}
+#lf .g{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tabs button{flex-direction:column;gap:5px;font-size:13px;padding:10px 0}
+#lsum{grid-template-columns:repeat(2,1fr)}#lsum span:first-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+}
+@media(max-width:600px){
+main{padding:0 10px 25px}header{gap:7px;padding:10px 0}.brand{font-size:14px;line-height:1.2;gap:6px}.brand svg{width:31px}header strong{display:none}
+.banner div{padding:18px 14px;background:linear-gradient(90deg,#10375f 10%,#10375fd9 42%,transparent 75%)}
+.scene{height:78%;right:-90px}h1{font-size:25px}.banner small{font-size:9px;letter-spacing:1px}time{font-size:12px}
+.tabs{gap:4px;margin:12px 0}.tabs button{font-size:clamp(10px,2.75vw,13px);letter-spacing:-.25px}
+.card{padding:15px 12px}.card h2{font-size:18px}#lgst{margin-left:0}
+.g{gap:13px 9px}input,select,textarea{font-size:16px;padding:8px;width:100%}
+#lf .g>div:has([name=date],[name=name],[name=ma],[name=role]){grid-column:1/-1}
+.btn{padding:10px;font-size:14px}.cal{grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.cal button{padding:2px}
+.wr{grid-template-columns:96px minmax(0,1fr)}.wl{font-size:12px;padding:8px 4px}.wi input[type=number]{width:55px}
+#lsum{gap:7px}#lsum span{padding:10px}
+}
+</style>
+<style>
+.tabs{grid-template-columns:repeat(6,1fr)}
+#t7{--tone:#1167a3}
+#v7 a{color:var(--ac)}
+#v7 fieldset{margin:18px 0;padding:0;border:0;min-width:0}
+#v7 legend{font-weight:700;font-size:17px;padding:0;margin-bottom:9px}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:stretch}
+.vchoice{display:flex;align-items:center;gap:10px;border:1px solid var(--bd);padding:12px;border-radius:10px;margin:0;font-weight:500;cursor:pointer}
+.vchoice:has(:checked){border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--card))}
+.vchoice b{margin-left:auto;color:var(--ac)}
+.vchoice input{width:19px;height:19px;min-height:0;flex:none;accent-color:#007b78}
+#v7 select{margin-top:5px}
+#v7 p{margin:8px 0 14px}
+#v7 .row{margin-top:16px}
+#vresult,#vstop{border-radius:12px;padding:16px;margin-top:18px;background:var(--bg);border-left:5px solid var(--ac)}
+#vstop,#vresult.warn{border-color:var(--bad)}
+#vresult h3{margin:0 0 8px}
+@media(max-width:650px){.tabs,.vgrid{grid-template-columns:repeat(3,1fr)}.vgrid{grid-template-columns:1fr}.tabs button{font-size:12px;flex-direction:row;gap:4px}.tabs button svg{width:16px}}
+</style>
+<style>
+.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
+#t8{--tone:#a23579}
+@media(max-width:980px){.tabs button{flex-direction:column;gap:5px;font-size:13px}}
+@media(max-width:670px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{font-size:11px;padding:8px 1px}#t8{grid-column:span 2;flex-direction:row}}
+#v8 a{color:var(--ac)}
+#v8 .g{margin:12px 0 18px}
+#v8 label{margin:0}
+#v8 input,#v8 select{margin-top:5px}
+#v8 h3{font-size:16px;margin:20px 0 6px}
+#v8 p{margin:8px 0}
+#fgPlan{border-top:5px solid var(--ac)!important}
+#fgPlan.urgent{border-top-color:var(--bad)!important}
+#fgPlan li{margin-bottom:8px}
+#fgPlan ul{padding-left:19px}
+#fgPlot{display:block;width:100%;height:auto}
+#v8 .btn{font-size:14px}
+#fgForm .vchoice input{margin:0}
+#fgGraph{max-width:320px}
+#fgForm input:read-only{background:var(--bg)}
+#fgAlert{font-weight:600;color:var(--bad)}
+#fgForm:invalid #fgAlert:empty{display:none}
 </style>
 </head>
 <body>
-<main>
-<button type="button" id="bell" aria-label="Review reminders">🔔<span id="bn" hidden>0</span></button>
+<main><header><div class="brand"><svg viewBox="0 0 44 44"><path fill="#008a88" d="M15 2h14v13h13v14H29v13H15V29H2V15h13Z"/><path stroke="white" stroke-width="2.5" fill="none" d="M5 22h11l4-7 4 14 4-7h11"/></svg>German Sri Lanka Friendship Hospital for Women</div><strong>Unit A</strong>
+<button type="button" id="bell" aria-label="Review reminders"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17q2-2 2-8a6 6 0 0 1 12 0q0 6 2 8z M10 20q2 3 4 0"/></svg><span id="bn" hidden>0</span></button>
 <div id="bp" hidden></div>
-<h1>German Sri Lanka Friendship Hospital for Women Unit A Data Collection</h1>
-<p class="s">Elective gynaecological surgery and caesarean section · ERAS-based standards. In the fasting audit do not enter patient names; use the BHT only.</p>
-<div class="tabs"><button id="t3" class="on">Surgery log</button><button id="t4">Calendar</button><button id="t5">Wheel</button><button id="t6">High risk</button><button id="t1">Fasting audit</button></div>
+</header><div class="banner"><svg class="scene" aria-hidden="true" viewBox="0 0 640 160">
+<defs><pattern id="windows" width="17" height="21" patternUnits="userSpaceOnUse"><rect width="11" height="14" rx="1" fill="#287196"/><path d="M0 1h11" stroke="#10486b" stroke-width="3"/></pattern>
+<g id="palm" fill="#094765"><path d="M-7 102Q8 36 0 0Q16 40 2 102Z"/><path transform="rotate(-83) scale(-1 1)" d="M0 0Q13-46 47-26L30-25l-4 5 1-5-8 5-1 6-1-4Z"/><path transform="rotate(-49) scale(-1 1)" d="M0 0Q13-46 47-26L30-25l-4 5 1-5-8 5-1 6-1-4Z"/><path transform="rotate(-16) scale(-1 1)" d="M0 0Q13-46 47-26L30-25l-4 5 1-5-8 5-1 6-1-4Z"/><path transform="rotate(22) scale(1 1)" d="M0 0Q13-46 47-26L30-25l-4 5 1-5-8 5-1 6-1-4Z"/><path transform="rotate(54) scale(1 1)" d="M0 0Q13-46 47-26L30-25l-4 5 1-5-8 5-1 6-1-4Z"/><path transform="rotate(91) scale(1 1)" d="M0 0Q13-46 47-26L30-25l-4 5 1-5-8 5-1 6-1-4Z"/></g></defs>
+<circle cx="344" cy="74" r="64" fill="#ffe39c" opacity=".19"/><circle cx="344" cy="74" r="48" fill="#ffdb86"/>
+<path fill="#d9fff7" opacity=".6" d="M193 53h97q-3-8-21-7-16-24-36 0-27-1-40 7M497 36h109q-19-9-43-6-12-17-32 0Z"/>
+<path fill="#50d6be" d="M0 160Q130 147 220 91T390 101L640 44V160"/>
+<path fill="#139f9e" d="M0 160Q106 80 198 111T380 96T640 70V160"/>
+<path fill="#087386" d="M0 160Q240 83 380 136T640 86V160"/>
+<g stroke="#115371" fill="none" stroke-width="2.3" stroke-linecap="round"><path d="M193 45q8-2 12 5 4-9 13-9M246 24q6 0 9 4 4-6 10-6M275 67q5-1 9 4 3-6 9-6"/></g>
+<path fill="#b8e3e6" d="M318 79h231v81H318z"/><path fill="#207294" d="M313 76h241v6H313z"/><path fill="url(#windows)" d="M323 84h221v63H323z"/>
+<path fill="#78becf" d="M465 42l19 11v107h-19z"/><path fill="#f3fcf6" d="M383 44h83v116h-83z"/><path fill="#195578" d="M378 40h93v6h-93z"/><path fill="url(#windows)" d="M391 84h65v41h-65z"/>
+<path fill="#ff6468" d="M420 52h10v9h9v10h-9v9h-10v-9h-9V61h9z"/>
+<path fill="#185579" d="M401 133h48v27h-48zM387 125h76v8h-76z"/><path stroke="#96ddd9" stroke-width="2" d="M425 134v26"/>
+<use href="#palm" transform="translate(293 95) scale(.74)"/><use href="#palm" transform="translate(565 57) scale(1.15)"/><use href="#palm" transform="translate(613 96) scale(-.8 .8)"/>
+<path fill="#07516a" d="M10 160Q180 120 254 145Q269 118 293 136Q312 103 341 134Q364 118 377 148L405 160H10M444 160Q474 130 497 141Q516 106 548 130Q584 98 640 120V160"/>
+</svg><div><small>UNIT A &nbsp; / &nbsp; DATA COLLECTION</small><h1>Surgery log</h1><time></time></div></div>
+
+<div class="tabs"><button id="t3" class="on"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5H4v16h16V5h-2 M9 3h6v4H9z M8 13h3l2-3 2 6 1-3h1"/></svg>Surgery log</button><button id="t4"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v15H3z M3 10h18 M8 3v5 M16 3v5 M8 15h2 M14 15h2"/></svg>Calendar</button><button id="t5"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 5v2 M5 12h2 M17 12h2 M12 17v2 M12 12l4-4"/></svg>Wheel</button><button id="t6"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21S2 15 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13 M12 8v4 M12 15v.2"/></svg>High risk</button><button id="t1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v6q0 3 3 3t3-3V3 M7 3v18 M19 21V3q-5 3-5 11h5"/></svg>Fasting audit</button><button id="t7"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM7 12h3l2-4 2 8 2-4h2"/></svg>VTE risk</button><button id="t8"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 3v18h18M6 16l5-6 4 3 6-9"/></svg>FGR</button></div>
 <p class="note" id="st" hidden></p>
 
-<section id="v1" hidden>
+<section id="v1" hidden><p class="s">Elective gynaecological surgery and caesarean section · ERAS-based standards. In the fasting audit do not enter patient names; use the BHT only.</p>
 <form id="f" onsubmit="return false">
 <div class="card"><h2>A. Patient and procedure</h2><div class="g">
 <div><label>BHT</label><input name="id" required></div>
@@ -156,8 +281,8 @@ h1{padding-right:64px}
 </section>
 
 <section id="v3">
-<div class="card"><h2>Surgery log book (private)</h2>
-<p class="note" id="lgst"></p>
+<div class="card"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14 M5 12h14"/></svg>New surgery</h2>
+<p class="note" id="lgst" role="status"></p>
 <form id="lf" onsubmit="return false"><div class="g">
 <div><label>Date of surgery</label><input name="date" type="date" required></div>
 <div><label>Patient name</label><input name="name" required></div>
@@ -172,12 +297,12 @@ h1{padding-right:64px}
 <div><label>Mode of anaesthesia</label><select name="ma"><option>General</option><option>Spinal</option><option>Epidural</option><option>Combined spinal-epidural</option><option>Local</option><option>Other</option></select></div>
 <div><label>Your role</label><select name="role"><option>Performed</option><option>Assisted</option><option>Supervised</option></select></div>
 </div>
-<div class="row" style="margin-top:10px"><button class="btn p" id="lsave">Save to log</button><button class="btn" id="lclr" type="button">Clear form</button></div>
+<div class="row" style="margin-top:10px"><button class="btn p" id="lsave"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13l3 3v13H4z M8 4v6h8V4 M8 20v-6h8v6"/></svg>Save to log</button><button class="btn" id="lclr" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1 7 M4 4v6h6"/></svg>Clear form</button></div>
 </form></div>
-<div class="card"><h2>Log</h2>
+<div class="card"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9 M11 20V4 M18 20v-7"/></svg>Surgery summary</h2>
 <p class="calc" id="lsum"></p>
 <div class="wrap"><table id="lmo"></table></div>
-<div class="row" style="margin:8px 0"><input id="q" placeholder="Search name, BHT, surgery or indication" style="max-width:340px"><button class="btn p" id="lcsv">Download CSV</button></div>
+<div class="row" style="margin:8px 0"><input id="q" placeholder="Search name, BHT, surgery or indication" style="max-width:340px"><button class="btn p" id="lcsv"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12 M7 10l5 5 5-5 M4 16v5h16v-5"/></svg>Download CSV</button></div>
 <div class="wrap"><table id="ltb"></table></div></div>
 </section>
 
@@ -216,12 +341,600 @@ h1{padding-right:64px}
 <div class="row"><button class="btn p" id="hrcsv" type="button">Download CSV</button></div>
 <p class="note" id="hrst"></p>
 </section>
+<section id="v7" hidden>
+<form class="card" id="vform" autocomplete="off">
+<h2>Obstetric VTE prevention</h2>
+<p>Use from the booking appointment through six weeks after birth. For pre-booking assessment, miscarriage or termination, use the separate early pregnancy pathway. For clinician review only. Check against the unit protocol before prescribing.</p>
+<p class="note"><a target="_blank" rel="noopener noreferrer" href="https://www.rcog.org.uk/media/m4mbpjwi/gtg-no37a-2015_amended-2023.pdf">RCOG Green-top 37a</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.rcog.org.uk/media/bzkdicre/position-statement-gtg37a-final-version.pdf">September 2026 amendments · Table 1 and Appendix I</a> · Answers stay in this form. Reset before each patient.</p>
+<label>Is acute DVT or pulmonary embolism suspected?
+<select name="acute" required><option value="">Select an answer</option><option value="yes">Yes or uncertain</option><option value="no">No</option></select></label>
+<div id="vstop" role="alert" hidden>Arrange emergency clinical assessment for possible VTE now. Do not use a prevention score to exclude or treat an acute clot.</div>
+<fieldset id="vbody" hidden disabled>
+<div class="vgrid">
+<label>When is the assessment?
+<select name="stage" required><option value="">Choose stage</option><option value="early">From booking · before 28 weeks</option><option value="late">Antenatal · 28 weeks or later</option><option value="post">Postnatal · first 6 weeks</option></select></label>
+<label>Booking BMI (kg/m²)
+<select name="bmi" required><option value="">Choose range</option><option value="0">Below 30</option><option value="1">30 to below 40 (+1)</option><option value="2">40 to below 50 (+2)</option><option value="4">50 or above (+4)</option></select></label>
+<label>Booking or most recent weight (kg)
+<input name="kg" type="number" min="0.1" step="any" placeholder="Enter measured weight" required></label>
+<label>LMWH for standard prophylaxis
+<select name="drug" required><option value="">Choose preparation</option><option>Enoxaparin</option><option>Dalteparin</option><option>Tinzaparin</option></select></label></div>
+<fieldset><legend>1 · Previous thrombosis and thrombophilia</legend><div class="vgrid">
+<label>Previous VTE<select name="prior" required><option value="">Select history</option><option value="0">None</option><option value="3">Single event due to major surgery (+3)</option><option value="4">Any other history, including recurrent VTE (+4)</option></select></label>
+<label>Thrombophilia<select name="thromb" required><option value="">Select status</option><option value="0">None known</option><option value="1">Low risk (+1 only without previous VTE)</option><option value="3">High risk (+3)</option><option value="x">Other or uncertain · expert review</option></select></label>
+<label>First-degree relative with VTE<select name="fh" required><option value="">Select family history</option><option value="0">No</option><option value="1">Unprovoked or oestrogen-related (+1)</option><option value="other">Other provoked VTE</option></select></label>
+</div><p class="note">Low risk includes heterozygous factor V Leiden or prothrombin G20210A. High risk includes antithrombin, protein C or protein S deficiency, homozygous or combined defects. Refer uncertain cases, including antiphospholipid syndrome, for expert classification.</p>
+<div class="vgrid" id="vspecial"></div></fieldset>
+<fieldset><legend>2 · Which risk factors are present?</legend>
+<p class="note">Include relevant factors from this pregnancy when assessing after birth. Count each row once.</p>
+<div class="vgrid" id="vcommon"></div></fieldset>
+<fieldset id="vante"><legend>Pregnancy and admission</legend><div class="vgrid" id="vgest"></div></fieldset>
+<fieldset id="vbirth" hidden disabled><legend>3 · What happened at birth?</legend>
+<label>Delivery mode<select name="delivery" required><option value="">Choose delivery mode</option><option value="0">Vaginal birth without mid-cavity or rotational assistance</option><option value="1">Mid-cavity or rotational birth (+1)</option><option value="e">Elective caesarean (+1)</option><option value="2">Caesarean during labour (+2)</option><option value="x">Emergency caesarean before labour · separate review</option></select></label>
+<div class="vgrid" id="vextra"></div></fieldset>
+<fieldset><legend>Is there a bleeding risk or another concern about anticoagulation?</legend>
+<p class="note">Check for bleeding, a bleeding disorder, major haemorrhage risk, platelets below 75 × 10⁹/L, stroke within 4 weeks, renal impairment or unknown renal function (especially GFR below 30 mL/min/1.73 m²), severe hepatic disease, BP above 200 systolic or 120 diastolic, heparin allergy or prior HIT. Flag labour, uncertain haemostasis, concurrent anticoagulation, any pending procedure or unresolved spinal or epidural timing. Confirm normal renal function and review current platelets before clearing.</p>
+<label>Safety review<select name="safety" required><option value="">Choose an answer</option><option value="hold">Concern present or uncertain</option><option value="clear">Reviewed, no concerns identified</option></select></label></fieldset>
+<label class="vchoice"><input type="checkbox" name="review" required>I verified the weight in kilograms, drug, history and all applicable factors. Unchecked items are absent.</label>
+</fieldset>
+<div class="row"><button class="btn p" id="vcalc" hidden>Show score and plan</button><button class="btn" type="reset">Reset assessment</button></div>
+<div id="vresult" tabindex="-1" aria-live="polite" hidden></div>
+</form></section>
+<script>
+(()=>{
+const f=document.getElementById('vform'), el=f.elements, by=id=>document.getElementById(id),result=by('vresult')
+const choices=(id,rows)=>by(id).innerHTML=rows.map(([key,label,points])=>'<label class="vchoice"><input type="checkbox" name="'+key+'" value="'+(points||0)+'">'+label+(points?'<b>+'+points+'</b>':'')+'</label>').join('')
+choices('vspecial',[['complex','Existing anticoagulation, APS, persistent antiphospholipid antibodies, mechanical heart valve, or another indication for specialist management']])
+choices('vcommon',[
+['age','Age over 35',1],['parity','Parity of at least three',1],['smoke','Current smoker',1],
+['veins','Varicose veins above the knee, symptomatic or with phlebitis, oedema or skin changes',1],
+['pet','Pre-eclampsia during this pregnancy',1],['multiple','Multiple gestation',1],
+['medical','Relevant comorbidity such as cancer, heart failure, active lupus, inflammatory joint or bowel disease, nephrotic syndrome, type 1 diabetes with nephropathy, sickle cell disease or current IV drug use',3],
+['operation','Current surgical risk in pregnancy or puerperium, excluding immediate perineal repair. Count caesarean birth only under delivery mode.',4],
+['infection','Systemic infection needing IV antibiotics or admission',4],
+['immobile','Immobility or dehydration (count once)',4]])
+choices('vgest',[['art','Assisted conception including IVF',1],['hg','Hyperemesis gravidarum',3],['ohss','Ovarian hyperstimulation syndrome in the first trimester',4],['admit','Current antenatal hospital admission']])
+choices('vextra',[['long','Labour exceeding 24 hours',1],['pph','Postpartum blood loss over 1 litre or transfusion',1],['preterm','Delivered before 37 completed weeks',1],['still','Stillbirth this pregnancy',1],['antenatal','Antenatal LMWH prophylaxis was required'],['readmit','Readmission or prolonged hospital stay after birth']])
+function sync(){
+result.hidden=true
+result.textContent=''
+by('vstop').hidden=el.acute.value!=='yes'
+by('vbody').disabled=by('vbody').hidden=by('vcalc').hidden=el.acute.value!=='no'
+const post=el.stage.value==='post'
+by('vbirth').disabled=by('vbirth').hidden=!post
+by('vante').disabled=by('vante').hidden=post
+el.ohss.disabled=el.stage.value==='late'
+if(el.ohss.disabled)el.ohss.checked=false
+}
+f.oninput=f.onchange=e=>{
+if(e.target!==el.review)el.review.checked=false
+if(e.target===el.stage){el.delivery.value='';f.querySelectorAll('#vextra input,#vgest input').forEach(x=>x.checked=false)}
+sync()
+}
+f.onreset=()=>{result.hidden=true;setTimeout(sync,0)}
+// RCOG September 2026 interim statement, Table 1. Total daily doses.
+function dose(drug,w){
+const i=w<100?0:w<130?1:w<170?2:3
+const en=drug==='Enoxaparin',dal=drug==='Dalteparin'
+const rate=en?0.6:75,unit=en?'mg':'units'
+const amount=i===3?Number((rate*w).toFixed(6)):(en?[40,60,80]:dal?[5000,7500,10000]:[4500,7000,9000])[i]
+return '<p><b>Standard prophylaxis if prescribed</b><br>'+drug+' · '+w+' kg<br><strong style="color:var(--ac);font-size:1.2rem">'+amount+' '+unit+' subcutaneously per day</strong><br>'+(i===3?rate+' '+unit+'/kg/day. Calculated total only. Confirm rounding and syringe strength with pharmacy. ':'Once daily. ')+(i>0&&!dal?'A prescriber may split this daily total into two doses. ':'')+'</p>'
+}
+f.onsubmit=e=>{
+e.preventDefault()
+if(el.acute.value!=='no'||!f.reportValidity())return
+const d=Object.fromEntries(new FormData(f)),post=d.stage==='post',w=Number(d.kg)
+const risks=[]
+function add(label,value,temp=false){if(Number(value)>0)risks.push({label,value:Number(value),temp})}
+add('Booking BMI',d.bmi)
+add('Previous VTE',d.prior)
+if(d.prior==='0'||d.thromb==='3')add('Thrombophilia',d.thromb)
+if(d.fh==='1')add('Family history',1)
+if(post)add('Delivery',d.delivery==='e'?1:d.delivery)
+const labels={age:'Age',parity:'Parity',smoke:'Smoking',veins:'Varicose veins',pet:'Pre-eclampsia',multiple:'Multiple pregnancy',medical:'Medical comorbidity',operation:'Surgery',infection:'Infection',immobile:'Immobility or dehydration',art:'ART',hg:'Hyperemesis',ohss:'OHSS',long:'Labour duration',pph:'Haemorrhage',preterm:'Prematurity',still:'Stillbirth'}
+for(const [k,v] of Object.entries(labels))add(v,d[k],['operation','infection','immobile','hg','ohss'].includes(k))
+const n=risks.reduce((a,r)=>a+r.value,0),base=risks.reduce((a,r)=>a+(r.temp?0:r.value),0)
+const temp=n>base,prev=d.prior!=='0',high=d.thromb==='3',family=d.fh!=='0'&&d.thromb==='1'
+const review=prev||high||d.complex||d.thromb==='x'||d.delivery==='x'
+const six=prev||high||family||d.bmi==='4'||d.antenatal
+const hold=d.safety!=='clear'
+let lines=[],eligible=false
+if(hold){
+ lines.push('Dose and start time withheld. Obtain prompt obstetric, haematology and anaesthetic review. Assess bleeding, renal function and suitability for mechanical prevention. Reassess when safe.')
+}else if(review){
+ lines.push('Specialist plan required. Confirm intensity and timing with the obstetric thrombosis team. No automatic dose.')
+ if(prev)lines.push(!post?(d.prior==='3'&&n===3&&d.thromb==='0'&&d.fh==='0'?'For an isolated major-surgery event with no additional risks, review LMWH from 28 weeks.':'Review antenatal LMWH promptly. Some histories need higher doses.'):'Review anticoagulation after delivery.')
+ else if(high&&!post)lines.push('Consider antenatal LMWH with haematology.')
+ if(six)lines.push('Plan at least 6 weeks of postpartum anticoagulation with the specialist team. Confirm any transition to long-term therapy.')
+ if(d.delivery==='x')lines.push('Non-elective caesarean before labour has no separate point value in the chart. Consider at least 10 days of postpartum LMWH unless a longer course applies.')
+}else if(post){
+ if(six){eligible=true;lines.push('Offer LMWH for at least 6 weeks after birth because of '+[d.antenatal&&'antenatal prophylaxis',family&&'thrombophilia with family history',d.bmi==='4'&&'booking BMI ≥50'].filter(Boolean).join(' and ')+'.')}
+ else if(n>=2||d.readmit){eligible=true;lines.push('Consider LMWH for at least 10 days postpartum. For delayed assessment or readmission, confirm the remaining or new course with the treating team.')}
+ if(eligible&&!six)lines.push('If more than three factors apply or risks persist beyond day 10, review extension up to 6 weeks postpartum or until the extra risk resolves.')
+}else{
+ if(d.bmi==='4'){eligible=true;lines.push('Offer LMWH throughout pregnancy and for 6 weeks after birth because booking BMI is at least 50.')}
+ else if(base>=4){eligible=true;lines.push('Consider LMWH from the first trimester or when identified, through pregnancy. Usually continue for 6 weeks after birth following reassessment.')}
+ else if(base===3){eligible=true;lines.push((d.stage==='early'?'Consider LMWH from 28 weeks':'At or beyond 28 weeks, consider LMWH now')+' through pregnancy. Usually continue for 6 weeks after birth following reassessment.')}
+ if(d.medical)lines.push('Review the medical condition now for an earlier antenatal start with the specialist team.')
+ if(d.admit){eligible=true;lines.push('Offer prophylaxis during admission and reassess before discharge.')}
+ if(!eligible&&!temp)lines.push('Reassess on admission or new risk. '+(base===2?'If both points persist, consider at least 10 days of LMWH after birth.':'Repeat the assessment after birth.'))
+}
+if(temp&&!hold&&!review){
+ eligible=true
+ lines.unshift('Temporary risk · review LMWH now'+(d.hg?' and offer within 72 hours for hyperemesis':'')+'. Continue while the risk persists and for 7 days after resolution. Reassess the score when it resolves. Follow any longer applicable course.')
+}
+if(!eligible&&!hold&&!review)lines.unshift('No routine LMWH indicated by this assessment at present.')
+const partial=d.delivery==='x'||d.thromb==='x'
+result.classList.toggle('warn',!!review||hold)
+result.innerHTML='<h3>'+(post?'Postnatal':'Antenatal')+(partial?' partial score':' score')+' · '+n+'</h3><p class="note">'+(risks.map(r=>r.label+' +'+r.value).join(' · ')||'No scored factors')+'</p><b>Management plan</b><ul style="padding-left:20px">'+lines.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(eligible?(w<30||w>300?'<p>Verify extreme weight and dose with pharmacy. Automatic dose suppressed.</p>':dose(d.drug,w)):'')+'<p>Encourage safe mobilisation and adequate hydration. '+(post?'Confirm haemostasis and neuraxial safety before the first dose.':'Reassess at admission, with changing risks and at birth. Agree a labour and anaesthesia plan. If labour or vaginal bleeding begins, take no further LMWH and contact maternity care immediately.')+'</p><div class="note">Clinician review required. Confirm local protocol, renal function, preparation, dose and timing before prescribing. Do not add overlapping courses or use these doses to treat an acute clot.</div>'
+result.hidden=false
+result.focus()
+}
+sync()
+})()
+</script>
+<section id="v8" hidden>
+<form class="card" id="fgLookup" autocomplete="off">
+<h2>Mother’s growth record</h2>
+<div class="row"><input id="fgBht" aria-label="BHT number" maxlength="64" placeholder="BHT number" required style="max-width:280px;margin:0"><button class="btn p" id="fgOpen">Open or start record</button><button class="btn" id="fgClose" type="button" hidden>Close record</button></div>
+<p class="note">Use one unique BHT per pregnancy. Records are stored unencrypted in this browser on this site. Anyone with access to this browser profile can read them. Use an approved device and keep a separate clinical record. Clearing site data deletes scans.</p>
+<p id="fgStatus" role="status" style="font-weight:600"></p>
+</form>
+<div id="fgWorkspace" hidden><div class="card"><label style="display:block;max-width:375px;margin:10px 0">Growth reference<select id="fgReference"><option value="who">WHO</option><option value="ig">INTERGROWTH-21st</option></select></label><p class="note" id="fgRefNote" aria-live="polite"></p></div>
+<form id="fgForm" class="card" autocomplete="off">
+<h2>Fetal growth assessment</h2>
+<p>Singleton pregnancy · 20+0 to 42+6 weeks. Enter AC in millimetres and three-parameter Hadlock EFW in grams. Verify centiles against your unit’s approved references before using the <a href="https://www.rcog.org.uk/gtg31" target="_blank" rel="noopener noreferrer">RCOG 31</a> assessment.</p>
+<p class="note">Both references cover 20+0 to 40+0 in this app. Switching recalculates the full series and may change the assessment. Verify results near cutoffs. Earlier scans are reassessed from raw measurements when opened. After 40+0, measurements can be saved for clinical review without an automatic classification.</p>
+<h3>Scan and period of gestation (POG)</h3>
+<div class="g">
+<label>Scan date<input name="date" type="date" required></label>
+<label>POG · completed weeks<input type="number" name="weeks" min="20" max="42" required></label>
+<label>Additional days (0–6)<input type="number" name="days" min="0" max="6" required></label>
+</div>
+<h3>Ultrasound measurements</h3>
+<div class="g" id="fgBio"></div>
+<button type="button" class="btn" id="fgWhoJump">View growth charts ↓</button><p class="note" id="fgMethod" aria-live="polite"></p>
+<div class="g" id="fgPI"></div>
+<label class="vchoice"><input type="checkbox" name="checkedScan" required> I verified dating, units, chart references and findings for this singleton pregnancy.</label>
+<p role="alert" id="fgAlert"></p>
+<div class="row"><button class="btn p" id="fgAdd">Save scan and assess</button><button class="btn" type="button" id="fgCancel">Clear entry</button></div>
+</form>
+<div class="card" id="fgPlan" tabindex="-1" hidden aria-live="polite"></div>
+<div class="card" id="fgWho">
+<div class="row" style="justify-content:space-between"><h2 id="fgChartName" style="margin:0">Fetal growth charts</h2><strong id="fgWhoName"></strong></div>
+<label style="display:block;max-width:375px;margin:10px 0">Growth reference<select id="fgChartRef"><option value="who">WHO</option><option value="ig">INTERGROWTH-21st</option></select></label><p class="note">Changing this chart also updates the centiles and RCOG-based assessment for every scan in this record.</p>
+<div class="row"><label class="vchoice"><input type="checkbox" id="fgWhoZoom">Zoom to scans</label><b style="color:#2766e0">● Saved</b><b style="color:#db7211">○ Preview</b><span class="note">Red · 3rd and 97th   |   Black · 10th and 90th   |   Green · 50th</span></div>
+<label class="vchoice" style="margin:12px 0;width:fit-content"><input type="checkbox" id="fgDetail">Enlarge grid · scroll sideways for detail</label><p id="fgWhoNotice" class="bad"></p>
+<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:20px">
+<div style="min-width:0"><h3>Abdominal circumference (mm)</h3><p id="fgWhoValac"></p><div style="overflow-x:auto;max-width:100%;border-radius:6px" tabindex="0" aria-label="Scrollable AC chart"><svg style="width:100%;height:auto;display:block" id="fgWhoac" role="img" aria-label="abdominal circumference by gestational age"></svg></div></div>
+<div style="min-width:0"><h3>Estimated fetal weight (g)</h3><p id="fgWhoValefw"></p><div style="overflow-x:auto;max-width:100%;border-radius:6px" tabindex="0" aria-label="Scrollable EFW chart"><svg style="width:100%;height:auto;display:block" id="fgWhoefw" role="img" aria-label="estimated fetal weight by gestational age"></svg></div></div>
+<div style="min-width:0"><h3>Umbilical artery pulsatility index (UA PI)</h3><p class="note">Both growth modes use the <a href="https://ora.ox.ac.uk/objects/uuid%3A6c2a8379-bc7b-4ffa-b782-54ebf282e865/files/r2b88qc29r" target="_blank" rel="noopener noreferrer">INTERGROWTH-21st Doppler reference · Drukker et al., Tables 3 and 6</a>. The dashed purple line marks the 95th centile. Measurements outside 24+0–40+0 are plotted without reference centiles. PI values are plotted separately from the clinical assessment.</p><p id="fgWhoValuapi"></p><div style="overflow-x:auto;max-width:100%;border-radius:6px" tabindex="0" aria-label="Scrollable UA PI chart"><svg style="width:100%;height:auto;display:block" id="fgWhouapi" role="img" aria-label="umbilical artery pulsatility index by gestational age"></svg></div></div>
+</div>
+<div class="wrap"><table id="fgWhoTable"></table></div>
+<p class="note" id="fgIgSource" hidden>Source · <a href="https://intergrowth21.com/tools-resources/fetal-growth" target="_blank" rel="noopener noreferrer">INTERGROWTH-21st fetal growth standards</a> · AC and 2020 three-parameter Hadlock EFW. Outer curves show P3 and P97.</p><p class="note" id="fgWhoSource">Source · Kiserud et al., <a href="https://doi.org/10.1371/journal.pmed.1002220" target="_blank" rel="noopener noreferrer">WHO fetal growth charts, Tables 8 and 11</a> (2017, CC BY 4.0). Both sexes combined, 20+0 to 40+0 weeks. Values between weeks and centile lines are linear estimates. The 3rd and 97th curves are interpolated from the published WHO centiles.</p>
+</div>
+<div class="card"><h2><span id="fgRefTitle">WHO</span> centiles and serial measurements</h2>
+<label>Plot<select id="fgGraph"></select></label>
+<p class="note" id="fgLegend"></p>
+<svg xmlns="http://www.w3.org/2000/svg" id="fgPlot" role="img" aria-label="Serial ultrasound measurements by gestational age" hidden></svg>
+<p id="fgEmpty">Add the first scan to see the chart. A second scan adds a trend line.</p>
+<div class="wrap"><table id="fgTable"></table></div>
+</div>
+</div>
+</section>
+<script>
+(()=>{
+const get=id=>document.getElementById('fg'+id),form=get('Form'),fields=form.elements,plan=get('Plan'),graph=get('Graph'),plot=get('Plot')
+const metrics={ac:'AC (mm)',acp:'AC centile',efw:'EFW (g)',ep:'EFW centile',afi:'AFI (cm)',pocket:'Deepest pocket (cm)',uapi:'UA PI',mcapi:'MCA PI',utapi:'Mean uterine PI',stv:'Computerised CTG STV (ms)'}
+const keys=Object.keys(metrics)
+graph.add(new Option('AC and EFW centiles','both'))
+keys.forEach((k,i)=>{
+const node=document.createElement('label')
+node.textContent=metrics[k]
+const inp=document.createElement('input')
+Object.assign(inp,{name:k,type:'number',min:['ac','efw','uapi','mcapi','utapi'].includes(k)?'0.01':'0',step:'any',required:i<5})
+if(['acp','ep'].includes(k)){inp.type='text';inp.readOnly=true;inp.required=false}
+if(i>=5)inp.placeholder='Optional'
+node.append(inp);get(i<6?'Bio':'PI').append(node)
+graph.add(new Option(metrics[k],k))
+})
+let scans=[],editing=null
+
+let ig=false
+const refName=()=>ig?'INTERGROWTH-21st':'WHO'
+const igZ=[-1.88079360815125,-1.64485362695147,-1.2815515655446,-.674489750196082,0,.674489750196082,1.2815515655446,1.64485362695147,1.88079360815125]
+// INTERGROWTH-21st Fetal Biometry and Estimated Fetal Weight Calculator, 2025-05.
+function igModel(k,t){
+ const w=t/7
+ if(k==='ac'){
+  const m=-81.3243+11.6772*w-.000561865*w**3
+  const sd=-4.36302+.121445*w*w-.0130256*w**3+.00282143*w**3*Math.log(w)
+  return {at:z=>m+sd*z,z:v=>(v-m)/sd}
+ }
+ const x=w/10,u=x**-2,v=Math.log(x)*u
+ const L=9.43643+9.41579*u-83.5422*v,M=-2.42272+1.86478*Math.sqrt(w)-.0000193299*w**3,S=.0193557+.0310716*u-.0657587*v
+ return {at:z=>Math.exp(M*Math.exp(Math.abs(L)<1e-8?S*z:Math.log1p(L*S*z)/L)),
+ z:g=>g<=1?-Infinity:Math.abs(L)<1e-8?Math.log(Math.log(g)/M)/S:Math.expm1(L*Math.log(Math.log(g)/M))/(L*S)}
+}
+function normalRank(z){
+ const a=Math.abs(z),u=1/(1+.2316419*a)
+ const p=.3989422804014327*Math.exp(-a*a/2)*u*(.319381530+u*(-.356563782+u*(1.781477937+u*(-1.821255978+u*1.330274429))))
+ return 100*(z<0?p:1-p)
+}
+function ordinal(p){return p+'<tspan dy="-0.42em" font-size="72%">'+(p===3?'rd':'th')+'</tspan>'}
+function curve(k,t){
+ if(ig&&t>=140&&t<=280){const r=whoRow(k,t);return [r[0],r[2],r[4],r[6],r[8]]}
+ const row=whoRow(k,t)
+ return row&&[row[0]+.2*(row[1]-row[0]),row[2],row[4],row[6],row[8]-.2*(row[8]-row[7])]
+}
+function rank(k,t,v){
+ const r=whoRow(k,t)
+ if(!r||!(v>0))return null; if(ig)return normalRank(igModel(k,t).z(v))
+ if(v<=r[0])return 2.5
+ if(v>=r[8])return 97.5
+ const j=r.findIndex(x=>x>=v)
+ if(v===r[j])return whoRanks[j]
+ return whoRanks[j-1]+(v-r[j-1])/(r[j]-r[j-1])*(whoRanks[j]-whoRanks[j-1])
+}
+function derive(s){
+ s.acp=rank('ac',s.t,s.ac)
+ s.ep=rank('efw',s.t,s.efw)
+ s.reference=ig?'INTERGROWTH-21st-2020':'WHO-2017'
+ return s
+}
+function calculate(){
+ const valid=[fields.weeks,fields.days].every(x=>x.value!==''&&x.validity.valid)
+ const t=Number(fields.weeks.value)*7+Number(fields.days.value)
+ for(const [k,p] of [['ac','acp'],['efw','ep']]){
+  const field=fields[p]
+  field.readOnly=true;field.placeholder='Automatic'
+  field.value=valid&&fields[k].value?whoRank(k,{t,[k]:Number(fields[k].value)}):''
+ }
+ get('Method').textContent=valid&&t>280?'Outside the selected reference. No centile or automated size assessment available.':ig?'INTERGROWTH-21st · AC and Hadlock EFW centiles.':'WHO estimates · P3 interpolated between P2.5 and P5. Values outside the published limits are shown as bounds.'
+}
+let bht='',snapshot=null
+const key=()=> 'fgr:v1:'+bht
+function status(msg){get('Status').textContent=msg}
+function recordStatus(){status('BHT '+bht+' · '+(scans.length?scans.length+' saved scan(s) · Latest '+scans.at(-1).date:'No saved scans · Verify BHT before saving'))}
+function save(rows){
+ try{
+  if(!bht||localStorage.getItem(key())!==snapshot)throw Error('conflict')
+  const data=JSON.stringify(rows)
+  if(rows.length)localStorage.setItem(key(),data)
+  else localStorage.removeItem(key())
+  snapshot=rows.length?data:null;scans=rows;recordStatus();return true
+ }catch(e){
+  const msg=e.message==='conflict'?'Record changed in another tab. Close and reopen before editing.':'Unable to save in this browser. Check storage permissions and free space.'
+  status(msg);get('Alert').textContent=msg;return false
+ }
+}
+get('Lookup').onsubmit=e=>{
+ e.preventDefault()
+ const id=get('Bht').value.trim().toUpperCase()
+ if(!id||bht)return
+ try{
+  bht=id;snapshot=localStorage.getItem(key())
+  const rows=JSON.parse(snapshot??'[]')
+  if(!Array.isArray(rows)||rows.some(s=>!/^\d{4}-\d\d-\d\d$/.test(s.date)||!Number.isInteger(s.t)||s.t<140||s.t>300||!keys.every(k=>s[k]===null||Number.isFinite(s[k]))||![undefined,'ok','high','abs','rev','unk'].includes(s.ua)))throw Error()
+  setRef(localStorage.getItem('fgr:chart:v1:'+bht)==='ig');scans=rows.map(derive).sort((a,b)=>a.t-b.t)
+ }catch{bht='';status('Cannot open record. Check browser storage and saved data.');return}
+ get('Bht').value=bht;get('Bht').readOnly=true;get('Open').hidden=true
+ get('Close').hidden=get('Workspace').hidden=false
+ clear();render();recordStatus()
+ if(scans.length)plan.focus()
+}
+get('Close').onclick=()=>{
+ if(get('Alert').textContent&&!confirm('Discard the unsaved entry and close this record?'))return
+ scans=[];bht='';snapshot=null;clear();render();plot.innerHTML=''
+ get('Bht').value='';get('Bht').readOnly=get('Open').hidden=false
+ get('Workspace').hidden=get('Close').hidden=true;status('Record closed. Saved scans remain in this browser.');get('Bht').focus()
+}
+const ga=t=>Math.floor(t/7)+'+'+t%7
+const abnormal=s=>['abs','rev','high'].includes(s.ua)
+function assess(rows){
+ const s=rows.at(-1),prior=rows.slice(0,-1),old=prior.filter(p=>s.t-p.t>=14)
+ const small=['ac','efw'].some(k=>s[k]<curve(k,s.t)[1]-1e-9),tiny=['ac','efw'].some(k=>s[k]<curve(k,s.t)[0]-1e-9)
+ const placental=abnormal(s)||s.uta==='high'
+ const drop=prior.some(p=>['ac','efw'].some(k=>{
+  const a=rank(k,p.t,p[k]),b=rank(k,s.t,s[k])
+  return a-b>50+1e-9||(!ig&&Math.abs(a-b-50)<1e-9&&(p[k]>whoRow(k,p.t)[8]||s[k]<whoRow(k,s.t)[0]))
+ }))
+ const flat=old.some(p=>s.ac<=p.ac||s.efw<=p.efw)
+ const down=prior.length&&(prior.at(-1).acp>s.acp||prior.at(-1).ep>s.ep)
+ const fgr=tiny||(small&&placental)||drop
+ return {s,small,tiny,placental,drop,flat,down,fgr}
+}
+function display(){
+ if(!scans.length){plan.hidden=true;plan.textContent='';return}
+ const latest=scans.at(-1)
+ if(latest.t>280){
+  plan.hidden=false;plan.classList.add('urgent')
+  plan.innerHTML='<h2>Outside '+refName()+' range · obstetric review needed</h2><p>'+latest.date+' · '+ga(latest.t)+' weeks. No automated FGR diagnosis or timing plan. Review current wellbeing, Dopplers, previous smallness or growth concerns and birth timing with a senior obstetrician now. Do not delay assessment for reduced movements, abnormal CTG or maternal concerns.</p>'
+  return
+ }
+ const {s,small,tiny,placental,drop,flat,down,fgr}=assess(scans)
+ const first=scans.find((x,i)=>assess(scans.slice(0,i+1)).fgr)
+ const early=first&&first.t<224,w=Math.floor(s.t/7),ua=abnormal(s)
+ const flow=['abs','rev'].includes(s.ua),dv=s.dv==='zero',low=s.afi<=5||(s.pocket!==null&&s.pocket<2)
+ const limit=w<26?null:w<29?2.6:w<32?3:w<34?3.5:4.5
+ const stv=s.stv!==null&&limit!==null&&s.stv<limit
+ const urgent=[],notes=[],triggers=[]
+ if(['move','mat','both'].includes(s.concern))urgent.push('Maternal or movement concern. Assess the mother and fetus immediately, including computerised CTG for reduced movements where appropriate.')
+ if(s.ctg==='dec'&&w>=26)triggers.push('persistent unprovoked decelerations')
+ else if(['dec','ab'].includes(s.ctg))urgent.push('Abnormal CTG requires immediate obstetric review.')
+ if(stv)triggers.push('computerised STV below '+limit+' ms')
+ if(dv&&w>=26&&w<32)triggers.push('DV a-wave at or below baseline')
+ else if(dv||s.dv==='high')urgent.push('Abnormal ductus venosus. Obtain specialist assessment now.')
+ if(s.ua==='rev'&&w>=32||s.ua==='abs'&&w>=34)triggers.push('absent or reversed umbilical flow at the relevant gestation')
+ else if(flow)urgent.push('Critical umbilical flow. Escalate immediately to fetal medicine. '+(s.ua==='rev'?'Discuss birth from 30 weeks, with a 32-week threshold in FGR.':'Discuss birth from 32 weeks, with a 34-week threshold in FGR.'))
+ if(s.ua==='high'&&w>=36)triggers.push('raised umbilical PI from 36 weeks')
+ if(triggers.length)urgent.push('Immediate senior assessment for birth. '+triggers.join(' · ')+'. These are birth criteria in FGR. Confirm findings and fetal status now.')
+ if(low)urgent.push('Low fluid measurement. Check deepest pocket, membrane status and fetal wellbeing promptly. AFI alone cannot decide birth timing.')
+ if(flat)urgent.push('Static or falling AC or EFW across at least 14 days. Verify measurements and arrange urgent specialist review.')
+ if(down||drop)notes.push('Review declining centiles against all scans since the anomaly scan. Confirm measurement quality and interval before relying on growth velocity.')
+ if(scans.length>1&&s.t-scans.at(-2).t<14)notes.push('Last interval under 14 days. Short intervals increase measurement error. Avoid diagnosing static growth from this pair.')
+ if(!s.ua||s.ua==='unk')notes.push('Limited assessment. Review the Doppler report, CTG, fetal movements and maternal condition separately. Unrecorded findings are unknown. Plotted PI values do not determine the Doppler category.')
+ else notes.push('This assessment includes previously saved clinical findings. Verify them against the original report.')
+ if(s.brain==='ab')notes.push('Cerebral redistribution warrants specialist surveillance. Before 37 weeks it should not alone determine delivery. From 37 weeks consider it in timing.')
+ if(w>=37&&s.brain==='ab')urgent.push('Review abnormal cerebral Doppler at term today.')
+ if(first&&!fgr)urgent.push('Earlier FGR criteria were met. Keep specialist follow-up until formally reassessed.')
+ if(fgr||first||small)notes.push('Repeat growth biometry every 2 weeks if still pregnant. Check blood pressure and evaluate for pre-eclampsia.')
+ if(first){
+ notes.push('First recorded FGR criteria at '+ga(first.t)+' weeks. Confirm onset from the full record.')
+ if(early)notes.push('Involve tertiary fetal medicine and neonatology. Assess at least weekly with computerised CTG and/or DV, increasing to 2–3 times weekly for abnormal UA. Absent flow may need alternate-day monitoring and reversed flow daily assessment.')
+ else notes.push('Arrange specialist surveillance with UA Doppler and fetal wellbeing assessment including CTG. Normal UA flow alone cannot exclude late compromise.')
+ if(w<26)notes.push('Before 26 weeks, individualise management with the tertiary team and family.')
+ if(w>=37)urgent.push('FGR at or beyond 37 weeks. Assess for birth now.')
+ if(!urgent.length&&w>=26)notes.push('If stable with no earlier indication, start birth at 37+0 and complete by 37+6. Maternal or fetal compromise overrides this window.')
+ if(triggers.length||flow)notes.push('Discuss mode of birth with a senior obstetrician. With abnormal STV, DV or absent/reversed UA flow, review caesarean birth and eligibility for antenatal steroids and magnesium sulphate.')
+ }else if(small){
+ notes.push('Check UA Doppler at diagnosis and at least fortnightly. Review growth velocity and placental findings to distinguish SGA from FGR.')
+ if(w>=39)urgent.push('SGA at or beyond 39 weeks. Review birth today.')
+ if(!urgent.length&&s.ua==='ok'&&!down&&s.brain!=='ab')notes.push('Only if FGR and other concerns are excluded, discuss birth or induction at 39+0 and birth by 39+6.')
+ }else if(!urgent.length)notes.push('Continue assessment according to maternal and fetal risk. Review all prior growth and repeat surveillance as clinically indicated.')
+ if(placental&&!fgr)notes.push('Abnormal placental Doppler requires obstetric review even when current size is above the smallness threshold.')
+ if(!ig&&scans.some(x=>['ac','efw'].some(k=>x[k]<whoRow(k,x.t)[0]||x[k]>whoRow(k,x.t)[8])))notes.push('Values beyond the WHO limits are plotted at P2.5 or P97.5. The true fall may be larger. Review the original measurements and trajectory.')
+ if(['ac','efw'].some(k=>Math.abs(rank(k,s.t,s[k])-3)<.51||Math.abs(rank(k,s.t,s[k])-10)<.51))notes.push('Near a diagnostic threshold. Check dating, measurement accuracy and interpolated centiles with the obstetric team.')
+ const status=fgr?'Suspected '+(early?'early':'late')+' FGR':first?'Previous FGR criteria':small?'Small for gestational age (SGA)':flat||down?'Growth review needed':'No size-based FGR criterion met'
+ const why=[tiny?'AC or EFW below the 3rd centile':small?'AC or EFW below the 10th centile':'',placental?'abnormal uterine or umbilical Doppler':'',drop?'centile fall greater than 50 points':''].filter(Boolean)
+ plan.hidden=false;plan.classList.toggle('urgent',!!urgent.length)
+ plan.innerHTML='<h2>'+status+'</h2><p>'+s.date+' · '+ga(s.t)+' weeks · '+refName()+' AC '+whoRank('ac',s)+' · '+refName()+' EFW '+whoRank('efw',s)+'</p><p>'+why.join(' · ')+'</p>'+(urgent.length?'<h3 class="bad">Urgent obstetric review · do not wait for a routine scan</h3><ul><li>'+urgent.join('</li><li>')+'</li></ul>':'')+'<h3>RCOG 31 management for clinician review</h3><ul><li>'+notes.join('</li><li>')+'</li></ul><p class="note">'+(ig?'INTERGROWTH-21st 2020 Hadlock EFW.':'WHO P3 is interpolated.')+' Assessment uses the latest scan by POG, not today’s gestation. A single scan cannot establish velocity. Confirm findings and timing with the treating obstetrician.</p>'
+}
+function draw(){
+const lines=graph.value==='both'?['acp','ep']:[graph.value],cent=lines.every(k=>['acp','ep'].includes(k))
+const points=scans.filter(s=>lines.some(k=>s[k]!==null))
+plot.hidden=!points.length;plot.style.display=points.length?'block':'none'
+get('Empty').hidden=!!points.length
+get('Empty').textContent=scans.length?'No values for this measurement.':'Add a scan to start the graph.'
+get('Legend').textContent=scans.length?'BHT '+bht+' · '+lines.map((k,i)=>metrics[k]+(i?' ◆':' ●')).join('  /  ')+(cent?ig?' · INTERGROWTH-21st P3 and P10':' · Estimated P3 and P10 thresholds · tails clipped to P2.5 and P97.5':''):''
+if(!points.length)return
+const width=Math.max(300,plot.parentElement.clientWidth-52),h=310,left=51,end=width-28
+const metric=graph.value,raw=['ac','efw'].includes(metric)
+const lo=Math.max(140,points[0].t-(raw?21:7)),hi=Math.min(300,points.at(-1).t+(raw?21:7))
+const refs=[]
+if(raw){
+ for(let t=lo;t<=hi;t++){const band=curve(metric,t);if(band)refs.push([t,band])}
+ get('Legend').textContent+=' · '+(ig?'INTERGROWTH-21st · P3, P10, P50, P90, P97':'WHO 2017 · P3 and P97 estimated · P10, P50 and P90 from WHO')
+}
+const max=cent?100:Math.max(1,...refs.map(r=>Math.ceil(r[1][4]*1.07)),Math.ceil(Math.max(...points.flatMap(s=>lines.map(k=>s[k])))*1.1))
+
+const X=t=>left+(t-lo)/(hi-lo)*(end-left),Y=v=>260-235*v/max
+plot.setAttribute('viewBox','0 0 '+width+' '+h)
+let svg='<g font-size="12" fill="currentColor">'
+const ticks=cent?[0,3,10,25,50,75,100]:[0,1,2,3,4,5].map(i=>+(i*max/5).toFixed(2))
+for(const v of ticks){
+const dash=cent&&(v===3||v===10)
+svg+='<path d="M'+left+' '+Y(v)+'H'+end+'" stroke="'+(dash?(v===3?'#df4566':'#db8b12'):'var(--bd)')+'" '+(dash?'stroke-dasharray="5 4"':'')+'/><text x="43" y="'+(Y(v)+(cent&&v===0?12:3))+'" text-anchor="end">'+v+'</text>'
+}
+const step=7*Math.max(1,Math.ceil((hi-lo)*45/(end-left)/7))
+for(let t=7*Math.ceil(lo/7);t<=hi;t+=step)svg+='<text text-anchor="middle" x="'+X(t)+'" y="282">'+t/7+'</text>'
+svg+='<text x="'+width/2+'" y="303" text-anchor="middle">POG (weeks)</text>'
+if(refs.length){
+ const edge=refs.at(-1)
+ ;[3,10,50,90,97].forEach((p,i)=>{
+ const color=['#dc4667','#c28006','#7866cb','#c28006','#dc4667'][i]
+ svg+='<polyline fill="none" stroke="'+color+'" stroke-width="1.4" stroke-dasharray="'+(p===50?'none':'4 3')+'" points="'+refs.map(([t,v])=>X(t)+','+Y(v[i])).join(' ')+'"><title>P'+p+'</title></polyline>'
+ svg+='<text font-size="10" fill="'+color+'" x="'+(X(edge[0])+2)+'" y="'+(Y(edge[1][i])+3)+'">'+ordinal(p)+'</text>'
+ })
+}
+lines.forEach((k,i)=>{
+const col=i?'#dc548c':'#079f9a',vals=points.filter(s=>s[k]!==null)
+svg+='<polyline stroke="'+col+'" stroke-width="2.5" fill="none" points="'+vals.map(s=>X(s.t)+','+Y(s[k])).join(' ')+'"/>'
+for(const s of vals)svg+='<g transform="translate('+X(s.t)+' '+Y(s[k])+')" fill="'+col+'"><title>'+ga(s.t)+' · '+metrics[k]+' '+s[k]+'</title>'+(i?'<path d="M0 -5L5 0 0 5 -5 0Z"/>':'<circle r="5"/>')+'</g>'
+})
+plot.innerHTML=svg+'</g>'
+}
+const whoData={"ac":[[132,136,139,144,150,155,161,164,167],[143,147,150,156,162,168,173,177,180],[154,159,162,167,173,180,186,189,193],[165,170,173,179,185,192,198,202,205],[176,181,184,190,197,203,210,214,217],[186,191,195,201,208,215,222,226,229],[196,201,205,212,219,226,233,238,241],[206,211,215,222,230,237,245,249,253],[215,220,225,232,240,248,256,260,264],[224,229,234,242,250,258,266,271,276],[233,238,243,251,260,269,277,282,287],[241,246,252,260,269,279,287,292,298],[249,254,260,269,279,288,298,303,308],[257,262,269,278,288,298,308,313,319],[265,270,277,287,298,308,318,324,330],[273,279,286,297,307,318,329,335,342],[282,287,294,306,317,329,340,346,353],[290,296,304,316,328,340,352,358,365],[299,306,313,326,338,351,364,371,378],[309,316,324,337,350,363,377,384,392],[319,327,335,349,363,377,391,399,406]],"efw":[[260,271,286,307,330,355,380,399,413],[314,327,345,370,398,428,458,481,497],[375,392,412,443,476,512,548,575,595],[445,465,489,525,565,608,650,682,705],[523,548,576,618,665,715,765,803,830],[611,641,673,723,778,836,894,938,970],[707,743,780,838,902,971,1038,1087,1125],[813,855,898,964,1039,1118,1196,1251,1295],[929,977,1026,1102,1189,1279,1368,1429,1481],[1053,1108,1165,1251,1350,1453,1554,1622,1682],[1185,1247,1313,1410,1523,1640,1753,1828,1897],[1326,1394,1470,1579,1707,1838,1964,2046,2126],[1473,1548,1635,1757,1901,2047,2187,2276,2367],[1626,1708,1807,1942,2103,2266,2419,2516,2619],[1785,1872,1985,2134,2312,2492,2659,2764,2880],[1948,2038,2167,2330,2527,2723,2904,3018,3148],[2113,2205,2352,2531,2745,2959,3153,3277,3422],[2280,2372,2537,2733,2966,3195,3403,3538,3697],[2446,2536,2723,2935,3186,3432,3652,3799,3973],[2612,2696,2905,3135,3403,3664,3897,4058,4247],[2775,2849,3084,3333,3617,3892,4135,4312,4515]]}
+const whoRanks=[2.5,5,10,25,50,75,90,95,97.5]
+function whoRow(k,t){
+ if(!Number.isInteger(t)||t<140||t>280)return null
+ if(ig)return igZ.map(igModel(k,t).at)
+ const i=Math.floor(t/7)-20,u=(t%7)/7,a=whoData[k][i],b=whoData[k][i+1]||a
+ return a.map((v,j)=>v+(b[j]-v)*u)
+}
+function whoRank(k,s){
+ const row=whoRow(k,s.t),val=s[k]
+ if(!row||!(val>0))return '—'
+ if(ig){
+  const n=rank(k,s.t,val)
+  if(n<.01)return 'Below P0.01'
+  if(n>99.99)return 'Above P99.99'
+  for(const [i,p] of [[0,3],[2,10]])if(val<row[i]-1e-9&&n>p-.005)return 'Below P'+p
+  return 'P'+Number(n.toFixed(2))
+ }
+ if(val<row[0])return 'Below P2.5'
+ if(val>row[8])return 'Above P97.5'
+ const j=row.findIndex(x=>x>=val)
+ if(row[j]===val)return 'P'+whoRanks[j]
+ const n=rank(k,s.t,val)
+ for(const cut of [3,10])if(n<cut-1e-9&&n>cut-.005)return 'Below P'+cut
+ return '≈ P'+Number(n.toFixed(2))
+}
+function piModel(t){
+ if(!Number.isInteger(t)||t<168||t>280)return null
+ const w=t/7,l=-.0768617,m=1.02944+77.7456/w**2-.000004455*w**3
+ const sd=-.00645693+(254.885*Math.log(w)-715.949)/w**2
+ return {at:z=>m+sd*Math.log1p(l*z)/l,rank:v=>normalRank(Math.expm1((v-m)*l/sd)/l)}
+}
+function piLabel(s){
+ const model=piModel(s.t)
+ if(!(s.uapi>0))return '—'
+ if(!model)return 'Outside reference'
+ const n=model.rank(s.uapi)
+ return n<.01?'Below P0.01':n>99.99?'Above P99.99':'P'+Number(n.toFixed(2))
+}
+function whoPlot(){
+ const active=get('Who'),pending=fields.weeks.value&&fields.days.value&&fields.weeks.validity.valid&&fields.days.validity.valid
+ const draft={t:7*Number(fields.weeks.value)+Number(fields.days.value),ac:+fields.ac.value,efw:+fields.efw.value,uapi:+fields.uapi.value}
+ const preview=!!pending&&(draft.ac>0||draft.efw>0)
+ const rows=scans.filter(s=>whoRow('ac',s.t))
+ const out=scans.length-rows.length+(preview&&draft.t>280?1:0)
+ get('WhoNotice').textContent=out?out+' scan(s) outside 20+0 to 40+0 omitted from AC and EFW charts. No reference values extrapolated.':''
+ get('WhoName').textContent=bht?'BHT '+bht:''
+ const extra=preview&&whoRow('ac',draft.t)?[draft]:[]
+ const visible=[...rows,...extra]
+ const zoom=get('WhoZoom').checked&&visible.length
+ const lo=zoom?Math.max(140,Math.min(...visible.map(s=>s.t))-21):140
+ const hi=zoom?Math.min(280,Math.max(...visible.map(s=>s.t))+21):280
+ const list=[...scans].reverse()
+ if(preview||pending&&draft.uapi>0)list.unshift(draft)
+ get('WhoTable').innerHTML=list.length?'<tr><th>Scan</th><th>POG</th><th>AC (mm)</th><th>AC centile</th><th>EFW (g)</th><th>EFW centile</th><th>UA PI</th><th>UA PI centile</th></tr>'+list.map(s=>'<tr><td>'+(s===draft?'Preview':s.date)+'</td><td>'+ga(s.t)+'</td><td>'+(s.ac||'—')+'</td><td>'+whoRank('ac',s)+'</td><td>'+(s.efw||'—')+'</td><td>'+whoRank('efw',s)+'</td><td>'+(s.uapi||'—')+'</td><td>'+piLabel(s)+'</td></tr>').join(''):''
+ for(const k of ['ac','efw','uapi']){
+ const isPI=k==='uapi',svg=get('Who'+k),data=(isPI?scans:rows).filter(s=>s[k]>0)
+ const previewRows=isPI?(pending&&draft.uapi>0?[draft]:[]):extra.filter(s=>s[k]>0)
+ const readings=[...data,...previewRows],current=readings.at(-1)
+ const rankLabel=s=>isPI?piLabel(s):whoRank(k,s)
+ get('WhoVal'+k).textContent=current?(current===draft?'Preview':'Latest plotted')+' · '+ga(current.t)+' · '+current[k]+(isPI?'':k==='ac'?' mm':' g')+' · '+rankLabel(current)+(isPI&&piModel(current.t)?' · P95 '+piModel(current.t).at(1.64485362695).toFixed(2):''):'No measurements plotted'
+ const name=isPI?'Umbilical Artery Pulsatility Index':k==='ac'?'Abdominal Circumference':'Estimated Fetal Weight'
+ const units=isPI?'':k==='ac'?'mm':'g'
+ const w=1040,h=724,L=74,R=934,T=104,B=674
+ let from=7*Math.floor(lo/7),to=7*Math.ceil(hi/7)
+ if(isPI){
+ const times=readings.map(s=>s.t),focus=get('WhoZoom').checked&&times.length
+ from=7*Math.floor((focus?Math.max(140,Math.min(...times)-21):Math.min(168,...times))/7)
+ to=7*Math.ceil((focus?Math.min(301,Math.max(...times)+21):Math.max(280,...times))/7)
+ }
+ const start=isPI?Math.max(168,from):from,finish=isPI?Math.min(280,to):to
+ const samples=Array.from({length:Math.max(0,finish-start+1)},(_,i)=>isPI?[-1.880793608,-1.281551566,0,1.281551566,1.880793608,1.644853627].map(piModel(start+i).at):curve(k,start+i))
+ const step=isPI ? 0.05 : k==='ac'?(zoom?10:20):(zoom?100:200)
+ const smallest=Math.min(...samples.map(row=>row[0]),...readings.map(s=>s[k]))
+ const top=Math.max(...samples.map(row=>row[4]),...readings.map(s=>s[k]))
+ const low=Math.max(0,Math.floor(smallest/step-.25)*step)
+ const grid=Math.max(step,Math.ceil((top-low)/(22*step))*step)
+ const count=Math.max(1,Math.ceil((top-low)/grid+.25))
+ const x=t=>L+(R-L)*(t-from)/(to-from),y=v=>B-(B-T)*(v-low)/(grid*count)
+ svg.setAttribute('viewBox','0 0 '+w+' '+h)
+ const teal='#217f80',axis=isPI?'Umbilical artery PI':name+' ('+units+')'
+ const label=(x,y,text,size=12,fill='white',bold=600,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+fill+'" font-size="'+size+'" font-weight="'+bold+'">'+text+'</text>'
+ let html='<g font-family="Segoe UI,Arial,sans-serif"><rect width="1040" height="724" fill="white"/>'
+ html+=label(w/2,29,isPI?'INTERGROWTH-21st Doppler standards':refName()+' fetal growth standards',24,teal,700)+label(w/2,60,name,26,teal,700)
+ html+='<rect y="80" width="1040" height="644" fill="'+teal+'"/><rect x="'+L+'" y="'+T+'" width="'+(R-L+38)+'" height="'+(B-T)+'" fill="white"/>'
+ let major='',minor=''
+ for(let t=from;t<=to;t++){
+ const xp=x(t),path='M'+xp+' '+T+'V'+B
+ if(t%7===0){
+ major+=path;html+=label(xp,T-7,t/7)+label(xp,B+17,t/7)
+ }else minor+=path
+ }
+ for(let i=0;i<=count*4;i++){
+ const v=Number((low+grid*i/4).toFixed(5)),yp=y(v),path='M'+L+' '+yp+'H'+R
+ if(i%4===0){
+ major+=path;html+=label(L-7,yp+4,v,12,'white',600,'end')+label(R+44,yp+4,v,12,'white',600,'start')
+ }else minor+=path
+ }
+ html+='<path d="'+minor+'" stroke="#b8bec2" stroke-width=".75"/><path d="'+major+'" stroke="#8a9299" stroke-width="1.05"/>'
+ html+=label(w/2,h-9,'Gestational age (weeks)',17)
+ for(const px of [21,w-13])html+='<g transform="translate('+px+' '+((T+B)/2)+') rotate(-90)">'+label(0,0,axis,16)+'</g>'
+ 
+ let prev=T-10
+ for(const j of !samples.length?[]:isPI?[4,5,3,2,1,0]:[4,3,2,1,0]){
+ const color=j===5?'#7531b9':j===2?'#008344':j===1||j===3?'#202124':'#e10736'
+ const pct=[3,10,50,90,97,95][j]
+ const pts=samples.map((s,i)=>x(start+i)+','+y(s[j])).join(' ')
+ const yy=y(samples.at(-1)[j]),ly=Math.max(prev+15,yy);prev=ly
+ html+='<polyline fill="none" stroke="'+color+'" stroke-width="1.85" stroke-dasharray="'+(j===5?'7 4':'none')+'" points="'+pts+'"><title>P'+pct+'</title></polyline>'
+ html+=label(x(finish)+4,ly+4,ordinal(pct),13,color,700,'start')
+ }
+ html+='<polyline points="'+data.map(s=>x(s.t)+','+y(s[k])).join(' ')+'" stroke="#2057d9" stroke-width="3" fill="none"/>'
+ for(const s of readings){
+ const previewPoint=s===draft
+ html+='<circle cx="'+x(s.t)+'" cy="'+y(s[k])+'" r="'+(previewPoint?8:6)+'" stroke="'+(previewPoint?'#eb7905':'white')+'" stroke-width="2.5" fill="'+(previewPoint?'none':'#2057d9')+'"><title>'+ga(s.t)+' · '+s[k]+' '+units+' · '+rankLabel(s)+'</title></circle>'
+ }
+ svg.innerHTML=html+'</g>'
+
+ }
+}
+get('Detail').onchange=()=>{for(const k of ['ac','efw','uapi'])get('Who'+k).style.minWidth=get('Detail').checked?'1040px':'0'}
+get('WhoZoom').onchange=whoPlot
+get('WhoJump').onclick=()=>{whoPlot();get('Who').scrollIntoView({block:'start'})}
+form.addEventListener('input',whoPlot)
+new ResizeObserver(whoPlot).observe(get('Who'))
+
+function setRef(useIg){
+ ig=useIg
+ get('ChartRef').value=get('Reference').value=ig?'ig':'who'
+ get('WhoSource').hidden=ig;get('IgSource').hidden=!ig
+ get('RefTitle').textContent=refName()
+ get('ChartName').textContent=refName()+' fetal growth charts'
+ get('RefNote').textContent=refName()+' applies to all scans for this BHT. '+(ig?'Using INTERGROWTH-21st AC and 2020 Hadlock EFW equations.':'Using WHO Tables 8 and 11 with interpolation between weeks and published centiles, including P3.')
+}
+get('Reference').onchange=get('ChartRef').onchange=e=>{
+ if(!bht)return
+ const draft=!!get('Alert').textContent
+ setRef(e.target.value==='ig')
+ try{localStorage.setItem('fgr:chart:v1:'+bht,ig?'ig':'who')}catch{status('Chart changed for this session only. Could not store preference.')}
+ scans.forEach(derive);calculate();render()
+ if(draft){warn();fields.checkedScan.checked=false}
+}
+function render(){
+whoPlot()
+display();draw();if(scans.length){const name=document.createElement('b');name.textContent='BHT '+bht;plan.prepend(name)}
+get('Table').innerHTML=scans.length?'<tr><th>POG</th><th>Date</th><th>AC mm (centile)</th><th>EFW g (centile)</th><th>AFI cm</th><th>UA PI</th><th>Saved UA</th><th>Actions</th></tr>'+scans.map((s,i)=>'<tr><td>'+ga(s.t)+'</td><td>'+s.date+'</td><td>'+s.ac+' ('+whoRank('ac',s)+')</td><td>'+s.efw+' ('+whoRank('efw',s)+')</td><td>'+s.afi+'</td><td>'+(s.uapi||'—')+'</td><td>'+(({ok:'Forward, PI ≤95th',high:'Forward, PI &gt;95th',abs:'Absent EDF',rev:'Reversed EDF'})[s.ua]||'—')+'</td><td class="row"><button class="btn" data-edit="'+i+'">Edit</button><button class="btn" data-remove="'+i+'">Delete</button></td></tr>').join(''):''
+}
+function clear(){
+editing=null;form.reset();get('Alert').textContent='';get('Add').textContent='Save scan and assess'
+calculate(true)
+}
+function warn(){
+plan.hidden=true
+fields.checkedScan.checked=false
+get('Alert').textContent='Entry pending. Submit to update the assessment.'
+
+}
+form.oninput=e=>{if(e.target!==fields.checkedScan){if(['weeks','days','ac','efw'].includes(e.target.name))calculate(['weeks','days'].includes(e.target.name));warn()}}
+form.onsubmit=e=>{
+e.preventDefault()
+calculate();if(!bht||!form.reportValidity())return;const s={...editing,...Object.fromEntries(new FormData(form))}
+s.t=7*Number(s.weeks)+Number(s.days)
+for(const k of keys)s[k]=s[k]===''?null:Number(s[k]);derive(s)
+const others=scans.filter(x=>x!==editing)
+if(others.some(x=>x.t===s.t)){get('Alert').textContent='A scan already exists at this POG. Edit that scan instead.';return}
+if(others.some(x=>Date.parse(x.date)-Date.parse(s.date)!==(x.t-s.t)*86400000)){get('Alert').textContent='Scan date and POG do not match the established dating. Verify both before adding.';return}
+if(!save([...others,s].sort((a,b)=>a.t-b.t)))return
+clear();render();plan.focus()
+}
+get('Table').onclick=e=>{
+const a=e.target.dataset
+if(a.edit!==undefined){
+editing=scans[a.edit];for(const [k,v] of Object.entries(editing))if(fields[k]&&k!=='checkedScan')fields[k].value=v??''
+calculate();get('Add').textContent='Update scan';warn();whoPlot();fields.date.focus()
+}else if(a.remove!==undefined&&confirm('Remove this scan and recalculate?')){if(save(scans.filter((_,i)=>i!==Number(a.remove)))){clear();render()}}
+}
+get('Cancel').onclick=()=>{clear();render()}
+
+graph.onchange=draw
+new ResizeObserver(draw).observe(plot.parentElement)
+draw()
+})()
+</script>
+
+
 </main>
 <script>
 /* Standalone mode: when not running inside Claude, keep data in this browser (localStorage) and download CSV files directly. */
 if(typeof claude==='undefined'){
   window.__local=true;
-  const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){throw e}}};
   const subs={};
   const col=path=>{const key='fa:'+path;
     const snap=()=>{const o=LS.get(key);return {docs:Object.keys(o).map(id=>({id,data:()=>o[id]}))}};
@@ -252,8 +965,10 @@ function calc(){gvis();const d=Object.fromEntries(new FormData(F));const s=hrs(d
 $('#calc').textContent='Solid fast: '+(s??'–')+' h · Clear-fluid fast: '+(c??'–')+' h';
 const m=hrs(d.end,d.mob);$('#calc2').textContent='Time to mobilise: '+(m==null?'–':m<0?m+' h (check times)':m+' h')}
 F.addEventListener('input',calc);
-function tab(n){[1,3,4,5,6].forEach(i=>{$('#v'+i).hidden=n!=i;$('#t'+i).classList.toggle('on',n==i)});if(n==1)render();if(n==3)lrender();if(n==4)crender();if(n==5)wrender();if(n==6)hrrender();$('#st').hidden=n!=1}
-$('#t1').onclick=()=>tab(1);$('#t3').onclick=()=>tab(3);$('#t4').onclick=()=>tab(4);$('#t5').onclick=()=>tab(5);$('#t6').onclick=()=>tab(6);
+document.querySelector('time').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.querySelectorAll('label + input,label + select,label + textarea').forEach((el,i)=>{if(!el.id)el.id='field-'+i;el.previousElementSibling.htmlFor=el.id});
+function tab(n){document.querySelector('h1').textContent=document.getElementById('t'+n).textContent;[1,3,4,5,6,7,8].forEach(i=>{$('#v'+i).hidden=n!=i;$('#t'+i).classList.toggle('on',n==i)});if(n==1)render();if(n==3)lrender();if(n==4)crender();if(n==5)wrender();if(n==6)hrrender();$('#st').hidden=n!=1}
+$('#t1').onclick=()=>tab(1);$('#t3').onclick=()=>tab(3);$('#t4').onclick=()=>tab(4);$('#t5').onclick=()=>tab(5);$('#t6').onclick=()=>tab(6);document.getElementById('t7').onclick=()=>tab(7);document.getElementById('t8').onclick=()=>tab(8);
 $('#clr').onclick=()=>{F.reset();calc()};
 function metrics(r){const s=hrs(r.solid,r.start),c=hrs(r.clear,r.start),min=r.meal==='fatty'?8:6;
 return{s,c,s1:s==null?null:(s>=min&&s<=min+TOL),s2:r.cf==='Yes',s3:c==null?null:c<=4,
@@ -320,7 +1035,7 @@ function lsorted(){return lrecs.slice().sort((a,b)=>(b.date||'').localeCompare(a
 function lrender(){
 const qq=$('#q').value.toLowerCase(),all=lsorted();
 const c=(cat,g)=>all.filter(r=>r.cat===cat&&gr(r)===g).length;
-$('#lsum').textContent='Total '+all.length+' · LSCS emergency '+c('LSCS','Emergency')+' · LSCS elective '+c('LSCS','Elective')+' · Gynae major '+c('Gynaecology','Major')+' · Gynae minor '+c('Gynaecology','Minor');
+$('#lsum').innerHTML=('Total '+all.length+' · LSCS emergency '+c('LSCS','Emergency')+' · LSCS elective '+c('LSCS','Elective')+' · Gynae major '+c('Gynaecology','Major')+' · Gynae minor '+c('Gynaecology','Minor')).split(' · ').map(x=>{const k=x.lastIndexOf(' ');return '<span>'+x.slice(0,k)+'<b>'+x.slice(k+1)+'</b></span>'}).join('');
 const mo={};all.forEach(r=>{const m=(r.date||'').slice(0,7)||'n/a';const o=mo[m]||(mo[m]=[0,0,0,0]);o[r.cat==='LSCS'?(gr(r)==='Emergency'?0:1):(gr(r)==='Major'?2:3)]++});
 let t='<tr><th>Month</th><th>LSCS emergency</th><th>LSCS elective</th><th>Gynae major</th><th>Gynae minor</th><th>Total</th></tr>';
 Object.keys(mo).sort().reverse().forEach(m=>{const o=mo[m];t+='<tr><td>'+esc(m)+'</td><td>'+o.join('</td><td>')+'</td><td>'+(o[0]+o[1]+o[2]+o[3])+'</td></tr>'});
